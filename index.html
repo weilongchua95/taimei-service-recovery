@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <base href="/taimei-service-recovery/">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="台妹顾客赔偿查询 — 云端实时同步">
+  <meta name="theme-color" content="#084298">
+  <!-- iPhone 添加到主屏幕：全屏打开，像 APP 一样 -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="taimei补偿">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>taimei补偿</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <script>
+    // 按键声（v1.6.41）：WebAudio 播放选好的玻璃/键盘等声音。
+    // 浏览器规定要用户先点一下才准出声：第一次 pointerdown 就解锁，
+    // 之后每个按钮都响，不只设置页预览。
+    (function () {
+      var ctx = null;
+      var buffers = {};
+      function ensureCtx() {
+        if (!ctx) {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          ctx = new AC();
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+      window.addEventListener('pointerdown', function () { ensureCtx(); }, true);
+      window.addEventListener('touchend', function () { ensureCtx(); }, true);
+      window.__playTapSound = function (asset) {
+        var c = ensureCtx();
+        if (!c || !asset) return;
+        function play(buf) {
+          try {
+            var src = c.createBufferSource();
+            src.buffer = buf;
+            var gain = c.createGain();
+            gain.gain.value = 1.0;
+            src.connect(gain); gain.connect(c.destination);
+            src.start(0);
+          } catch (e) {}
+        }
+        if (buffers[asset]) { play(buffers[asset]); return; }
+        fetch('assets/' + asset)
+          .then(function (r) { return r.arrayBuffer(); })
+          .then(function (ab) { return c.decodeAudioData(ab); })
+          .then(function (buf) { buffers[asset] = buf; play(buf); })
+          .catch(function () {});
+      };
+    })();
+  </script>
+  <script src="ocr_web.js"></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

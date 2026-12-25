@@ -1,0 +1,2126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>超级超级超级挤 · MEGA SQUISH! | WL偉龍工作室™ 出品</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    color: #7a3b5c;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255,255,255,.95) 0 26px, transparent 27px),
+      radial-gradient(circle at 88% 12%, rgba(255,214,235,.9) 0 38px, transparent 39px),
+      radial-gradient(circle at 92% 62%, rgba(196,232,255,.85) 0 30px, transparent 31px),
+      radial-gradient(circle at 6% 78%, rgba(255,240,196,.9) 0 34px, transparent 35px),
+      linear-gradient(180deg, #ffd9ea 0%, #ffeef6 34%, #e3f3ff 78%, #d8efff 100%);
+    overflow: hidden;
+    user-select: none; -webkit-user-select: none;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  .app {
+    height: 100dvh; max-width: 500px; margin: 0 auto;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 8px 12px 10px;
+  }
+  /* ---------- 海报标题 ---------- */
+  h1 {
+    margin: 0; text-align: center; line-height: 1.02; font-weight: 900;
+    filter: drop-shadow(0 3px 0 #fff) drop-shadow(0 6px 10px rgba(255,110,165,.35));
+  }
+  h1 .cn { display: block; font-size: clamp(30px, 9.4vw, 44px); letter-spacing: 1px; }
+  h1 .cn i { font-style: normal; -webkit-text-stroke: 1.5px #fff; paint-order: stroke fill; }
+  .c1 { color: #57b7e8; } .c2 { color: #ffb340; } .c3 { color: #ff6fa5; }
+  h1 .en {
+    display: block; font-size: clamp(21px, 6.6vw, 31px); letter-spacing: 2px; margin-top: 1px;
+    font-family: "Arial Rounded MT Bold", "PingFang SC", system-ui, sans-serif;
+  }
+  h1 .en i { font-style: normal; -webkit-text-stroke: 1.2px #fff; }
+  .e1{color:#ff7aa8}.e2{color:#ffa53d}.e3{color:#ffd23d}.e4{color:#7ed957}
+  .e5{color:#4fc3e8}.e6{color:#9b7ede}.e7{color:#ff6fa5}
+  /* ---------- 出品牌 ---------- */
+  .studio-badge {
+    position: relative; overflow: hidden;
+    display: inline-flex; align-items: center; gap: 7px;
+    margin-top: 7px; padding: 3px 16px 3px 4px;
+    border: 2px solid #f2c14e; border-radius: 999px;
+    background: linear-gradient(180deg, #12294f, #071426 58%, #040b18);
+    box-shadow: 0 4px 0 rgba(4,11,24,.55), 0 9px 16px rgba(7,20,38,.35), inset 0 -6px 10px rgba(64,160,255,.18);
+    color: #fff; font-size: 14.5px; font-weight: 900; letter-spacing: 2.5px;
+    text-shadow: 0 1.5px 0 rgba(0,0,0,.55); white-space: nowrap;
+  }
+  .studio-badge .logo {
+    width: 28px; height: 28px; flex: none; position: relative;
+    border-radius: 8px; object-fit: cover;
+    box-shadow: 0 0 0 1px rgba(242,193,78,.65);
+  }
+  .studio-badge::before {
+    content: ""; position: absolute; left: 7%; right: 7%; top: 3px; height: 42%;
+    border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.06));
+    pointer-events: none;
+  }
+  .studio-badge .wl {
+    color: #f2c14e; letter-spacing: 1px; position: relative;
+    font-family: "Arial Rounded MT Bold", "PingFang SC", system-ui, sans-serif;
+  }
+  .studio-badge .name, .studio-badge .by { position: relative; }
+  .studio-badge .by { color: #9fd4ff; font-size: 12.5px; letter-spacing: 3px; }
+  /* ---------- 状态条 ---------- */
+  .stats {
+    display: flex; gap: 8px; margin: 7px 0 4px; flex-wrap: wrap; justify-content: center;
+    font-size: 13px; font-weight: 800;
+  }
+  .stats span {
+    background: rgba(255,255,255,.78); border: 2px solid #fff; border-radius: 999px;
+    padding: 3px 12px; box-shadow: 0 3px 8px rgba(255,140,180,.25), inset 0 1px 0 #fff;
+    color: #a04a72; white-space: nowrap;
+  }
+  .stats b { color: #ff4f8f; font-variant-numeric: tabular-nums; }
+  /* ---------- 舞台 ---------- */
+  .stage { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; }
+  canvas {
+    display: block; touch-action: none; cursor: pointer;
+    width: min(96vw, calc((100dvh - 274px) * 0.6667), 430px);
+    min-width: 270px;
+    aspect-ratio: 400 / 600;
+    border-radius: 26px;
+  }
+  /* ---------- 三个大按钮（玻璃凸起 + 反光） ---------- */
+  .controls {
+    display: grid; grid-template-columns: 1fr 1.12fr 1fr 0.74fr; gap: 8px;
+    width: min(96vw, 460px); margin-top: 6px;
+  }
+  button {
+    position: relative; border: 3px solid #fff; border-radius: 22px;
+    min-height: 60px; padding: 8px 4px 7px; cursor: pointer;
+    font-family: inherit; font-weight: 900; line-height: 1.1;
+    touch-action: none; overflow: hidden;
+    transition: transform .1s cubic-bezier(.34,1.56,.64,1), box-shadow .1s, filter .1s;
+  }
+  button::before {
+    content: ""; position: absolute; left: 6%; right: 6%; top: 4px; height: 42%;
+    border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.08));
+    pointer-events: none;
+  }
+  button .zh { display: block; font-size: 16.5px; letter-spacing: 0.5px; position: relative; white-space: nowrap; }
+  button .en { display: block; font-size: 9px; letter-spacing: 1.5px; opacity: .92; margin-top: 2px; position: relative; }
+  button svg { position: absolute; width: 17px; height: 17px; opacity: .55; pointer-events: none; }
+  .btn-fill {
+    background: linear-gradient(180deg, #9fe0ff, #4db8f5 55%, #2f9fe8); color: #fff;
+    text-shadow: 0 1.5px 0 rgba(20,110,170,.55);
+    box-shadow: 0 6px 0 #1f7fc0, 0 12px 20px rgba(70,170,240,.45), inset 0 -8px 14px rgba(255,255,255,.25);
+  }
+  .btn-fill svg { left: 5px; top: 5px; }
+  .btn-press {
+    background: linear-gradient(180deg, #ffb1cc, #ff6fa5 55%, #f74f8d); color: #fff;
+    text-shadow: 0 1.5px 0 rgba(170,30,90,.55);
+    box-shadow: 0 6px 0 #c93a73, 0 12px 22px rgba(255,105,160,.5), inset 0 -8px 14px rgba(255,255,255,.28);
+  }
+  .btn-burst {
+    background: linear-gradient(180deg, #ffe29a, #ffc94d 55%, #ffab2e); color: #7a4a00;
+    text-shadow: 0 1px 0 rgba(255,255,255,.7);
+    box-shadow: 0 6px 0 #d98a16, 0 12px 20px rgba(255,180,60,.45), inset 0 -8px 14px rgba(255,255,255,.35);
+  }
+  .btn-burst svg { right: 5px; top: 5px; }
+  .btn-clean {
+    background: linear-gradient(180deg, #d8fff6, #7fe8d8 55%, #3ec9b8); color: #04584e;
+    text-shadow: 0 1px 0 rgba(255,255,255,.75);
+    box-shadow: 0 6px 0 #239e8d, 0 12px 20px rgba(80,220,200,.45), inset 0 -8px 14px rgba(255,255,255,.4);
+  }
+  .btn-clean svg { right: 4px; top: 4px; }
+  button:active, button.held {
+    transform: translateY(5px) scale(.97); filter: brightness(1.06);
+  }
+  .btn-fill:active, .btn-fill.held { box-shadow: 0 1px 0 #1f7fc0, 0 5px 10px rgba(70,170,240,.4); }
+  .btn-press:active, .btn-press.held { box-shadow: 0 1px 0 #c93a73, 0 5px 12px rgba(255,105,160,.45); }
+  .btn-burst:active { box-shadow: 0 1px 0 #d98a16, 0 5px 10px rgba(255,180,60,.4); }
+  .btn-clean:active { box-shadow: 0 1px 0 #239e8d, 0 5px 10px rgba(80,220,200,.4); }
+  .tip {
+    margin-top: 7px; font-size: 12.5px; font-weight: 700; color: #b07a98; text-align: center;
+  }
+  @media (max-height: 640px) {
+    h1 .cn { font-size: 27px; } h1 .en { font-size: 19px; }
+    .stats { margin: 4px 0 2px; } button { min-height: 54px; }
+    .studio-badge { margin-top: 5px; padding: 2px 13px 2px 3px; font-size: 13px; }
+    .studio-badge .logo { width: 24px; height: 24px; border-radius: 7px; }
+    .tip { display: none; }
+    canvas { width: min(96vw, calc((100dvh - 214px) * 0.6667), 430px); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>
+    <span class="cn"><i class="c1">超级</i><i class="c2">超级</i><i class="c3">超级挤！</i></span>
+    <span class="en"><i class="e1">M</i><i class="e2">E</i><i class="e3">G</i><i class="e4">A</i> <i class="e5">S</i><i class="e6">Q</i><i class="e7">U</i><i class="e1">I</i><i class="e2">S</i><i class="e3">H</i><i class="e4">!</i></span>
+  </h1>
+
+  <div class="studio-badge" aria-label="WL偉龍工作室™出品">
+    <img class="logo" src="wl-logo.png" alt="WL偉龍工作室 Logo">
+    <span class="wl">WL</span><span class="name">偉龍工作室<sup style="font-size:9px;letter-spacing:0;vertical-align:super;">™</sup></span><span class="by">出品</span>
+  </div>
+
+  <div class="stats">
+    <span>罐里团子 <b id="statBalls">0</b> 只</span>
+    <span>挤压分 <b id="statScore">0</b></span>
+    <span>爆浆 <b id="statBurst">0</b> 次</span>
+  </div>
+
+  <div class="stage"><canvas id="c" width="400" height="600" aria-label="超级超级超级挤游戏画布：手指揉捏罐子里的团子"></canvas></div>
+
+  <div class="controls">
+    <button class="btn-fill" id="fillBtn" type="button">
+      <svg viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="22" cy="44" rx="10" ry="13" transform="rotate(-18 22 44)"/><ellipse cx="42" cy="32" rx="10" ry="14" transform="rotate(-6 42 32)"/><ellipse cx="62" cy="32" rx="10" ry="14" transform="rotate(6 62 32)"/><ellipse cx="80" cy="45" rx="10" ry="13" transform="rotate(18 80 45)"/></svg>
+      <span class="zh">一键塞满</span><span class="en">FILL · 长按</span>
+    </button>
+    <button class="btn-press" id="pressBtn" type="button">
+      <span class="zh">极限液压</span><span class="en">HYDRAULIC PRESS · 长按</span>
+    </button>
+    <button class="btn-burst" id="burstBtn" type="button">
+      <svg viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="22" cy="44" rx="10" ry="13" transform="rotate(-18 22 44)"/><ellipse cx="42" cy="32" rx="10" ry="14" transform="rotate(-6 42 32)"/><ellipse cx="62" cy="32" rx="10" ry="14" transform="rotate(6 62 32)"/><ellipse cx="80" cy="45" rx="10" ry="13" transform="rotate(18 80 45)"/></svg>
+      <span class="zh">连环爆浆</span><span class="en">BURST!</span>
+    </button>
+    <button class="btn-clean" id="cleanBtn" type="button">
+      <svg viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><path d="M50 2 L59 38 L96 38 L66 59 L77 96 L50 73 L23 96 L34 59 L4 38 L41 38 Z"/></svg>
+      <span class="zh">清洁</span><span class="en">CLEAN</span>
+    </button>
+  </div>
+  <div class="tip">每颗珠子都有自己的可爱声音，自己喊「好挤呀、别挤了」· 越挤喊得越凶</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var W = 400, H = 600;
+
+  // 高清屏适配
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);   // 手机上够清晰又不卡
+  canvas.width = W * dpr; canvas.height = H * dpr;
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 罐子几何
+  var BOX_L = 36, BOX_R = 364, BOX_T = 62;
+  var CENTER = W / 2;
+  var NOZZLE_HALF = 27;          // 窄口半宽
+  var FUNNEL_CY = 428;           // 漏斗中心底
+  var TRAY_L = 16, TRAY_R = 384, TRAY_TOP = 498, TRAY_BOT = 582;
+  var PRESS_REST = 94, PRESS_MAX = 284, PLATE_H = 48;
+  var MAX_BALLS = 105;
+
+  // 每只团子肚子里都藏着一种浆，挤爆了就喷出来
+  var COLORS = [
+    { body: '#ffb3d1', light: '#ffd9e9', blush: '#ff7aa8', dark: '#d65d8c', jam: '#ff2e63' },
+    { body: '#a8defc', light: '#d8f2ff', blush: '#6fbdf2', dark: '#4c96d6', jam: '#4361ee' },
+    { body: '#ffe3a3', light: '#fff3d1', blush: '#ffb86c', dark: '#d69249', jam: '#ff9500' },
+    { body: '#bdf0c0', light: '#e2fbe4', blush: '#7ed98a', dark: '#4fae5c', jam: '#3e9b4f' },
+    { body: '#dfc2ff', light: '#f1e4ff', blush: '#be8cff', dark: '#8d5ed6', jam: '#8338ec' },
+    { body: '#fff1e6', light: '#ffffff', blush: '#ffb3b3', dark: '#d6a49a', jam: '#ffb703' },
+    { body: '#ffc9a8', light: '#ffe6d4', blush: '#ff9d6c', dark: '#d97b49', jam: '#ff6b6b' },
+    { body: '#a8f0e4', light: '#dcfaf3', blush: '#5fd4c0', dark: '#3aa892', jam: '#04a97c' }
+  ];
+  var WORDS = ['好挤呀！', '别挤了别挤了！', '轻一点嘛', '我要被挤扁啦！', '别挤我啦！'];
+
+  var balls = [], particles = [], floaters = [], splats = [], pendingPops = [], emitters = [];
+  var trayJam = 0, trayJamColor = '#ff2e63';   // 盘子里积起来的浆，越爆越多，不按清洁不消
+  var cleanFlash = 0;                          // 清洁后的冰亮闪光
+  var sparkles = [];
+  for (var spi = 0; spi < 30; spi++) {
+    sparkles.push({ x: 30 + Math.random() * 340, y: 50 + Math.random() * 520, r: 5 + Math.random() * 9, ph: Math.random() * 6.28 });
+  }
+  var pressY = PRESS_REST, pressVel = 0;
+  var pressEffort = 0;        // 一直用力按攒起来的劲，松手就泄掉
+  var struggle = 0;           // 压板挣扎程度：越满压得越深越抖
+  var pressPulse = 50;        // 团子集体把压板顶回去的节奏
+  var lastResistFloater = 0;
+  var holding = false, autoPressUntil = 0;
+  var fillHolding = false, fillStart = 0, fillFullNotified = false, lastFillUp = 0;
+  var pointers = {};               // id -> {x,y}
+  var score = 0, burstCount = 0;
+  var spawnQueue = 0, spawnTimer = 0;
+  var burstQueue = [], burstTimer = 0;
+  var frame = 0, rubCooldown = 0, squeezeSnd = 0;
+  var shake = 0;
+
+  /* ---------------- 音效：Q弹啵啵 ---------------- */
+  var audioCtx = null, masterGain = null;
+  function ensureAudio() {
+    try {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        // 总线压缩：一大群猪猪同时讲话也不会爆音糊成一团
+        var comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.value = -18; comp.knee.value = 24;
+        comp.ratio.value = 8; comp.attack.value = 0.004; comp.release.value = 0.18;
+        masterGain = audioCtx.createGain(); masterGain.gain.value = 0.92;
+        masterGain.connect(comp); comp.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    } catch (e) {}
+  }
+  function audioOut() { return masterGain || audioCtx.destination; }
+  function tone(freq, dur, vol, type, slideTo) {
+    if (!audioCtx) return;
+    try {
+      var t = audioCtx.currentTime;
+      var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(g); g.connect(audioOut());
+      osc.start(t); osc.stop(t + dur + 0.02);
+    } catch (e) {}
+  }
+  function popSnd(base) { tone(base || 380, 0.11, 0.13, 'sine', (base || 380) * 1.9); }
+  // 爆浆声：湿乎乎的「啪叽」——噪点糊 + 往下坠的音高
+  function splatSnd() {
+    if (!audioCtx) return;
+    try {
+      var t = audioCtx.currentTime;
+      var len = Math.floor(audioCtx.sampleRate * 0.32);
+      var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.6);
+      var src = audioCtx.createBufferSource(); src.buffer = buf;
+      var filt = audioCtx.createBiquadFilter();
+      filt.type = 'lowpass';
+      filt.frequency.setValueAtTime(3200, t);
+      filt.frequency.exponentialRampToValueAtTime(380, t + 0.28);
+      var g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.4, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+      src.connect(filt); filt.connect(g); g.connect(audioOut());
+      src.start(t);
+      tone(520 + Math.random() * 180, 0.18, 0.16, 'sine', 130);
+      tone(150, 0.14, 0.12, 'triangle', 70);
+    } catch (e) {}
+  }
+  // 现在挤得有多满多紧：压板压多深 + 罐里塞了多少只
+  function jarCount() {
+    var n = 0;
+    for (var i = 0; i < balls.length; i++) if (!balls[i].inTray) n++;
+    return n;
+  }
+  function tightness() {
+    var depth = (pressY - PRESS_REST) / (PRESS_MAX - PRESS_REST);
+    var full = Math.min(1, jarCount() / 64);
+    return Math.max(0, Math.min(1, depth * 0.55 + full * 0.55));
+  }
+  // 很窄很窄的挤压声：锯齿波挤过一道极窄的带通，吱——越挤满音越高越短越紧
+  var lastSqueakAt = 0;
+  function squeakTight(tight, vol) {
+    if (!audioCtx) return;
+    var now = performance.now();
+    if (now - lastSqueakAt < 75) return;
+    lastSqueakAt = now;
+    tight = Math.max(0, Math.min(1, tight || 0));
+    try {
+      var t = audioCtx.currentTime;
+      var dur = 0.17 - tight * 0.055;
+      var f0 = 760 + tight * 1300 + Math.random() * 130;
+      var osc = audioCtx.createOscillator(); osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(f0 * 0.8, t);
+      osc.frequency.exponentialRampToValueAtTime(f0 * 1.42, t + dur * 0.45);
+      osc.frequency.exponentialRampToValueAtTime(f0 * 0.88, t + dur);
+      var filt = audioCtx.createBiquadFilter();
+      filt.type = 'bandpass'; filt.Q.value = 17 + tight * 24;   // 通道越窄，声音越细越紧
+      filt.frequency.setValueAtTime(f0 * 0.88, t);
+      filt.frequency.exponentialRampToValueAtTime(f0 * 1.45, t + dur * 0.45);
+      filt.frequency.exponentialRampToValueAtTime(f0 * 0.95, t + dur);
+      var g = audioCtx.createGain();
+      var v = vol || 0.11;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(v, t + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(filt); filt.connect(g); g.connect(audioOut());
+      osc.start(t); osc.stop(t + dur + 0.03);
+      tone(f0 * 1.02, dur, v * 0.32, 'sine', f0 * 1.32);       // 一点正弦芯，像团子在吱
+    } catch (e) {}
+  }
+  function squeak() { squeakTight(0.3 + tightness() * 0.65, 0.09); }
+  // 团子小声叹气/抱怨：带颤音的人声感合成音，挤满时更大声更委屈，还飘一句抱怨话
+  var lastSighAt = 0;
+  var COMPLAINTS = ['唉…我好挤呀', '哼唧…我要扁啦', '呜…别挤我了', '唉唉…轻一点嘛', '我挤到变形啦…', '唉…我喘不过气'];
+  function sighSnd(big) {
+    if (!audioCtx) return false;
+    var now = performance.now();
+    if (now - lastSighAt < 1300) return false;
+    lastSighAt = now;
+    try {
+      var t = audioCtx.currentTime;
+      var whine = Math.random() < 0.45;                          // 一半叹气，一半哼唧抱怨
+      var dur = (whine ? 0.44 : 0.56) * (big ? 1.2 : 1);
+      var base = big ? 462 : 522;
+      var osc = audioCtx.createOscillator(); osc.type = 'sawtooth';
+      if (whine) {
+        osc.frequency.setValueAtTime(base * 0.92, t);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.3, t + 0.17);
+        osc.frequency.exponentialRampToValueAtTime(base * 0.76, t + dur);
+      } else {
+        osc.frequency.setValueAtTime(base * 1.14, t);
+        osc.frequency.exponentialRampToValueAtTime(base * 0.64, t + dur);   // 唉——往下掉
+      }
+      var lfo = audioCtx.createOscillator(); lfo.frequency.value = 17;        // 小颤音，委屈巴巴
+      var lfoG = audioCtx.createGain(); lfoG.gain.value = 15;
+      lfo.connect(lfoG); lfoG.connect(osc.frequency);
+      var filt = audioCtx.createBiquadFilter();
+      filt.type = 'bandpass'; filt.Q.value = 2.2; filt.frequency.value = 760; // 人声共鸣感
+      var lp = audioCtx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1600;
+      var g = audioCtx.createGain();
+      var v = big ? 0.17 : 0.095;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(v, t + 0.09);
+      g.gain.setValueAtTime(v, t + dur * 0.55);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(filt); filt.connect(lp); lp.connect(g); g.connect(audioOut());
+      osc.start(t); osc.stop(t + dur + 0.03);
+      lfo.start(t); lfo.stop(t + dur + 0.03);
+      // 叹出来的那口气
+      var len = Math.floor(audioCtx.sampleRate * dur);
+      var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / len);
+      var src = audioCtx.createBufferSource(); src.buffer = buf;
+      var nf = audioCtx.createBiquadFilter(); nf.type = 'lowpass'; nf.frequency.value = 720;
+      var ng = audioCtx.createGain(); ng.gain.value = big ? 0.055 : 0.032;
+      src.connect(nf); nf.connect(ng); ng.connect(audioOut());
+      src.start(t);
+    } catch (e) {}
+    var jar = balls.filter(function (b) { return !b.inTray; });
+    var pick = jar.length ? jar[Math.floor(Math.random() * jar.length)] : balls[Math.floor(Math.random() * balls.length)];
+    if (pick) {
+      var complaint = COMPLAINTS[Math.floor(Math.random() * COMPLAINTS.length)];
+      floater(pick.x, pick.y - pick.r - 8, complaint, '#9a72d6');
+      speakLine(complaint.replace(/…/g, '') + '！', 2600, pick);
+    }
+    // 一只叹气，旁边几只跟着一起抱怨——七嘴八舌
+    chorus(big ? 6 : 4, 'squeeze', big ? 0.95 : 0.6, 1500);
+    return true;
+  }
+  // 清洁声：水花哗啦 + 叮叮声往上爬
+  function cleanSnd() {
+    if (!audioCtx) return;
+    try {
+      var t = audioCtx.currentTime;
+      var len = Math.floor(audioCtx.sampleRate * 0.45);
+      var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / len);
+      var src = audioCtx.createBufferSource(); src.buffer = buf;
+      var filt = audioCtx.createBiquadFilter();
+      filt.type = 'bandpass'; filt.Q.value = 0.7;
+      filt.frequency.setValueAtTime(900, t);
+      filt.frequency.exponentialRampToValueAtTime(4200, t + 0.4);
+      var g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.16, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
+      src.connect(filt); filt.connect(g); g.connect(audioOut());
+      src.start(t);
+      var notes = [1046, 1318, 1568, 2093, 2637];
+      for (var n = 0; n < notes.length; n++) {
+        (function (freq, delay) {
+          setTimeout(function () { tone(freq, 0.34, 0.09, 'sine', freq * 1.01); }, delay);
+        })(notes[n], n * 85);
+      }
+    } catch (e) {}
+  }
+  function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+
+  /* ---------------- 真人讲话声：中文可爱女声念台词 ---------------- */
+  var chosenVoice = null, zhVoices = [], lastSpokeAt = 0;
+  function pickVoice() {
+    try {
+      if (!window.speechSynthesis) return;
+      var vs=[]; try{vs=window.speechSynthesis.getVoices()||[];}catch(e){}
+      var best = null, bestScore = -1e9, scored = [];
+      for (var i = 0; i < vs.length; i++) {
+        var v = vs[i], name = (v.name || '').toLowerCase(), lang = (v.lang || '').toLowerCase();
+        if (lang.indexOf('zh') !== 0 && name.indexOf('chinese') < 0 && name.indexOf('mandarin') < 0) continue;
+        var s = 20;
+        if (lang === 'zh-cn') s += 12;
+        if (name.indexOf('xiaoxiao') >= 0) s += 55;        // 微软晓晓，女声
+        if (name.indexOf('ting') >= 0) s += 48;            // 婷婷，女声
+        if (name.indexOf('mei-jia') >= 0 || name.indexOf('meijia') >= 0) s += 48;
+        if (name.indexOf('xiaoyi') >= 0) s += 42;
+        if (name.indexOf('yaoyao') >= 0) s += 38;
+        if (name.indexOf('huihui') >= 0) s += 34;
+        if (name.indexOf('female') >= 0) s += 36;
+        if (name.indexOf('google') >= 0) s += 26;          // Google 普通话，女声
+        if (name.indexOf('yunxi') >= 0 || name.indexOf('yunjian') >= 0 ||
+            name.indexOf('kangkang') >= 0 || name.indexOf('male') >= 0) s -= 70;
+        scored.push({ v: v, s: s });
+        if (s > bestScore) { bestScore = s; best = v; }
+      }
+      // 收集全部中文声线：每只猪猪轮流用不同的人声念，不再只有一个人讲话
+      scored.sort(function (a, b) { return b.s - a.s; });
+      zhVoices = scored.map(function (o) { return o.v; });
+      chosenVoice = best;
+    } catch (e) {}
+  }
+  try {
+    if (window.speechSynthesis) {
+      pickVoice();
+      window.speechSynthesis.onvoiceschanged = pickVoice;
+    }
+  } catch (e) {}
+  // 节流：上一句没念完、或间隔太短就不念，绝不刷屏；没语音就只留飘字。
+  // 每次换一只猪猪来念：声线、音调、语速都跟着那只猪猪走，像不同的人在讲话。
+  function speakLine(text, gap, ball) {
+    try {
+      if (!window.speechSynthesis || !text) return false;
+      var now = performance.now();
+      if (now - lastSpokeAt < (gap || 1700)) return false;
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) return false;
+      lastSpokeAt = now;
+      if (!chosenVoice) pickVoice();
+      if (!ball && balls.length) ball = balls[Math.floor(Math.random() * balls.length)];
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
+      if (ball && zhVoices.length) u.voice = zhVoices[ball.voiceIdx % zhVoices.length];
+      else if (chosenVoice) u.voice = chosenVoice;
+      // 每颗珠子自己的可爱声线：音调拉高、语速轻快，像小朋友在讲话
+      u.pitch = ball ? ball.voice.ttsPitch : 1.7 + Math.random() * 0.25;
+      u.rate = ball ? ball.voice.ttsRate : 1.12;
+      u.volume = 0.95;
+      if (ball) ball.talkUntil = now + 1100;
+      try{window.speechSynthesis.speak(u);}catch(e){return false;}
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---------------- 一大群猪猪同时讲话 ----------------
+     每只猪猪都有自己的声线：基础音高、共鸣大小、语速、颤音都不一样，
+     声音还按它在罐里的左右位置分到左右耳。讲话时用元音共振峰合成
+     一串音节（像人哼唧抱怨的腔调），多只错开一点点同时开口，
+     就像一屋子人七嘴八舌。 */
+  // 每颗珠子只讲自己的话：我好挤、别挤我——不念浆、不念旁白
+  var TALK_LINES = {
+    squeeze: ['好挤呀！', '别挤了别挤了！', '别挤我啦！', '我好挤呀', '轻一点嘛', '我要被挤扁啦', '我喘不过气啦', '你压到我啦', '太紧啦太紧啦'],
+    full: ['已经满了！', '我塞不下啦', '别塞了别塞了', '好满呀好满呀', '我要挤爆啦', '别挤了，满啦'],
+    burst: ['哎呀呀！', '别挤我啦！', '好挤呀！', '吓死我啦', '我要扁啦', '别挤了别挤了'],
+    happy: ['我洗干净啦', '好舒服呀', '我香香的', '凉快凉快', '谢谢你呀', '我好开心呀'],
+    murmur: ['好挤哦', '别挤我嘛', '让一让嘛', '你挤到我啦', '我好挤呀', '好多珠子呀'],
+    exit: ['我挤出来啦', '出来啦出来啦', '呼，自由啦', '别挤我啦']
+  };
+  // 每个字自己的元音和声调：珠子开口时就按这句话一个字一个字念，
+  // 听起来是它在讲「好挤呀、别挤了」，不是一团哼唧声
+  var VOWEL_FORMS = { a: [730, 1090], e: [530, 1840], i: [270, 2290], o: [570, 840], u: [300, 870] };
+  var CHAR_SOUND = {
+    '好': ['a', 3], '挤': ['i', 3], '呀': ['a', 0], '别': ['e', 2], '了': ['e', 0],
+    '我': ['o', 3], '轻': ['i', 1], '一': ['i', 1], '点': ['e', 3], '嘛': ['a', 0],
+    '要': ['a', 4], '被': ['e', 4], '扁': ['e', 3], '啦': ['a', 0], '喘': ['u', 3],
+    '不': ['u', 4], '过': ['o', 4], '气': ['i', 4], '你': ['i', 3], '压': ['a', 1],
+    '到': ['a', 4], '太': ['a', 4], '紧': ['i', 3], '已': ['i', 3], '经': ['i', 1],
+    '满': ['a', 3], '塞': ['a', 1], '下': ['a', 4], '爆': ['a', 4], '哎': ['a', 1],
+    '吓': ['a', 4], '死': ['i', 3], '洗': ['i', 3], '干': ['a', 1], '净': ['i', 4],
+    '舒': ['u', 1], '服': ['u', 2], '香': ['a', 1], '的': ['e', 0], '凉': ['a', 2],
+    '快': ['a', 4], '谢': ['e', 4], '开': ['a', 1], '心': ['i', 1], '哦': ['o', 0],
+    '让': ['a', 4], '多': ['o', 1], '珠': ['u', 1], '子': ['i', 0], '出': ['u', 1],
+    '来': ['a', 2], '呼': ['u', 1], '自': ['i', 4], '由': ['o', 2], '唉': ['a', 1],
+    '哼': ['e', 1], '唧': ['i', 1], '呜': ['u', 1], '变': ['e', 4], '形': ['i', 2]
+  };
+  var TONE_CURVE = { // 声调的音高走势：起—中—落
+    0: [0.97, 0.93, 0.87], 1: [1.07, 1.12, 1.1], 2: [0.94, 1.07, 1.22],
+    3: [1.03, 0.87, 1.07], 4: [1.25, 1.07, 0.85]
+  };
+  var bubbles = [];           // 每只讲话猪猪头上的对话泡泡
+  var activeVoices = 0;       // 同时开口的猪猪数，上限保护
+  var lastChorusAt = {};      // 每种情绪的合唱节流
+  function talkBubble(ball, text) {
+    for (var i = bubbles.length - 1; i >= 0; i--) {
+      if (bubbles[i].ball === ball) bubbles.splice(i, 1);
+    }
+    bubbles.push({ ball: ball, text: text, life: 1, maxLife: 1, seed: Math.random() * 6.28 });
+    if (bubbles.length > 9) bubbles.shift();
+  }
+  // 一颗珠子开口讲自己的话：按台词一个字一个字念，每个字有自己的
+  // 元音和声调，音高是这颗珠子自己的可爱声线，嘴巴跟着字动
+  function pigVoice(ball, mood, intensity, volScale, text) {
+    if (!audioCtx || activeVoices >= 16) return;
+    var v = ball.voice;
+    var chars = [];
+    if (text) {
+      for (var ci = 0; ci < text.length; ci++) {
+        if (CHAR_SOUND[text[ci]]) chars.push(text[ci]);
+      }
+    }
+    if (!chars.length) chars = ['好', '挤', '呀'];
+    activeVoices++;
+    try {
+      var t0 = audioCtx.currentTime + 0.01;
+      var syllables = chars.length;
+      var sylDur = (0.125 + Math.random() * 0.035) / v.speed;
+      var total = syllables * sylDur;
+      ball.talkUntil = performance.now() + total * 1000 + 120;
+      var base = v.base * (mood === 'burst' ? 1.16 : mood === 'murmur' ? 0.94 : mood === 'happy' ? 1.07 : 1)
+        * (0.96 + Math.random() * 0.08);
+      var osc = audioCtx.createOscillator(); osc.type = 'sawtooth';
+      // 每个字按自己的声调走音高，整句越讲越委屈微微往下沉，
+      // 「别挤了别挤了」后半句还会自己加重，像真的在求饶
+      osc.frequency.setValueAtTime(base * 0.95, t0);
+      for (var s = 0; s < syllables; s++) {
+        var st = t0 + s * sylDur, mid = st + sylDur * 0.45, en = st + sylDur;
+        var curve = TONE_CURVE[CHAR_SOUND[chars[s]][1]];
+        var sentence = 1 - s * 0.018 + (s >= 3 ? 0.05 : 0);
+        osc.frequency.exponentialRampToValueAtTime(base * curve[0] * sentence, st + sylDur * 0.12);
+        osc.frequency.exponentialRampToValueAtTime(base * curve[1] * sentence, mid);
+        osc.frequency.exponentialRampToValueAtTime(base * curve[2] * sentence, en);
+      }
+      var lfo = audioCtx.createOscillator(); lfo.frequency.value = v.vibrato;
+      var lfoG = audioCtx.createGain(); lfoG.gain.value = base * 0.012;
+      lfo.connect(lfoG); lfoG.connect(osc.frequency);
+      // 两个共振峰并联，元音在一个个音节之间换，像真人在发音
+      var f1 = audioCtx.createBiquadFilter(); f1.type = 'bandpass'; f1.Q.value = 5.5;
+      var f2 = audioCtx.createBiquadFilter(); f2.type = 'bandpass'; f2.Q.value = 8;
+      var g1 = audioCtx.createGain(); g1.gain.value = 1;
+      var g2 = audioCtx.createGain(); g2.gain.value = 0.55;
+      for (var s2 = 0; s2 < syllables; s2++) {
+        var vw = VOWEL_FORMS[CHAR_SOUND[chars[s2]][0]];
+        var vt = t0 + s2 * sylDur;
+        f1.frequency.setValueAtTime(vw[0] * v.formant, vt);
+        f1.frequency.exponentialRampToValueAtTime(vw[0] * v.formant * 1.1, vt + sylDur);
+        f2.frequency.setValueAtTime(vw[1] * v.formant, vt);
+        f2.frequency.exponentialRampToValueAtTime(vw[1] * v.formant * 0.95, vt + sylDur);
+      }
+      var lp = audioCtx.createBiquadFilter(); lp.type = 'lowpass';
+      lp.frequency.value = 2400 * v.formant;
+      var g = audioCtx.createGain();
+      var vol = (0.1 + intensity * 0.12) * (volScale || 1);
+      g.gain.setValueAtTime(0.0001, t0);
+      for (var s3 = 0; s3 < syllables; s3++) {   // 字和字之间嘴巴合一下，听得出一个个字
+        var gt = t0 + s3 * sylDur;
+        var light = CHAR_SOUND[chars[s3]][1] === 0;   // 呀/啦/了轻轻带过
+        g.gain.exponentialRampToValueAtTime(vol * (light ? 0.55 : 0.9 + Math.random() * 0.25), gt + sylDur * 0.3);
+        g.gain.exponentialRampToValueAtTime(vol * 0.1, gt + sylDur * 0.94);
+      }
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + total + 0.05);
+      // 每个字开头一点点气声（挤/轻/气这种字更明显），像真人发音的辅音
+      var nLen = Math.max(1, Math.floor(audioCtx.sampleRate * total));
+      var nBuf = audioCtx.createBuffer(1, nLen, audioCtx.sampleRate);
+      var nData = nBuf.getChannelData(0);
+      for (var ni = 0; ni < nLen; ni++) nData[ni] = Math.random() * 2 - 1;
+      var nSrc = audioCtx.createBufferSource(); nSrc.buffer = nBuf;
+      var nFilt = audioCtx.createBiquadFilter(); nFilt.type = 'bandpass'; nFilt.Q.value = 1.1;
+      var nGain = audioCtx.createGain();
+      nGain.gain.setValueAtTime(0.0001, t0);
+      for (var s4 = 0; s4 < syllables; s4++) {
+        var nt = t0 + s4 * sylDur;
+        var hissy = '挤轻气塞洗谢心自'.indexOf(chars[s4]) >= 0;
+        nFilt.frequency.setValueAtTime(hissy ? 5200 : 2600, nt);
+        nGain.gain.exponentialRampToValueAtTime(vol * (hissy ? 0.16 : 0.05), nt + 0.018);
+        nGain.gain.exponentialRampToValueAtTime(0.0001, nt + sylDur * 0.42);
+      }
+      nSrc.connect(nFilt); nFilt.connect(nGain);
+      nSrc.start(t0); nSrc.stop(t0 + total + 0.03);
+      osc.connect(f1); f1.connect(g1); g1.connect(lp);
+      osc.connect(f2); f2.connect(g2); g2.connect(lp);
+      lp.connect(g);
+      // 按猪猪在罐里的左右位置分声道，左边猪猪在左耳讲话
+      if (audioCtx.createStereoPanner) {
+        var pan = audioCtx.createStereoPanner();
+        pan.pan.value = Math.max(-0.75, Math.min(0.75, (ball.x - CENTER) / 190));
+        g.connect(pan); nGain.connect(pan); pan.connect(audioOut());
+      } else {
+        g.connect(audioOut()); nGain.connect(audioOut());
+      }
+      osc.start(t0); osc.stop(t0 + total + 0.08);
+      lfo.start(t0); lfo.stop(t0 + total + 0.08);
+      setTimeout(function () { activeVoices = Math.max(0, activeVoices - 1); }, total * 1000 + 120);
+    } catch (e) {
+      activeVoices = Math.max(0, activeVoices - 1);
+    }
+  }
+  // 一群猪猪七嘴八舌：挑不同的猪猪，错开几十到几百毫秒先后开口，声音叠在一起
+  function chorus(count, mood, intensity, gapMs) {
+    if (!audioCtx || !balls.length) return;
+    var now = performance.now();
+    if (now - (lastChorusAt[mood] || 0) < (gapMs == null ? 1100 : gapMs)) return;
+    lastChorusAt[mood] = now;
+    var pool = balls.slice();
+    // 越被挤扁、压力越大的猪猪越先喊
+    pool.sort(function (a, b) {
+      return (b.squish + b.pressure * 0.5 + Math.random() * 0.9)
+        - (a.squish + a.pressure * 0.5 + Math.random() * 0.9);
+    });
+    var picked = pool.slice(0, Math.min(count, pool.length));
+    var lines = TALK_LINES[mood] || TALK_LINES.murmur;
+    var volScale = 1 / Math.sqrt(Math.max(1, picked.length * 0.55));
+    var lineOffset = Math.floor(Math.random() * lines.length);
+    // 领头那颗用真人可爱声把自己那句念出来，其余珠子用各自声线同时讲自己的
+    var leadLine = lines[lineOffset % lines.length];
+    var leadSpoken = intensity >= 0.5 && Math.random() < 0.8
+      ? speakLine(leadLine, 1650, picked[0]) : false;
+    picked.forEach(function (ball, idx) {
+      var line = lines[(lineOffset + idx) % lines.length];   // 每颗讲的不一样
+      setTimeout(function () {
+        if (balls.indexOf(ball) < 0) return;   // 已经爆了就不讲话了
+        pigVoice(ball, mood, intensity, idx === 0 && leadSpoken ? volScale * 0.3 : volScale, line);
+        if (idx < 8) talkBubble(ball, line);
+      }, idx * (45 + Math.random() * 110));
+    });
+  }
+
+  /* ---------------- 团子 ---------------- */
+  function Mochi(x, y, r) {
+    this.x = x; this.y = y;
+    this.vx = (Math.random() - 0.5) * 1.6; this.vy = 0;
+    this.r = r || (21 + Math.random() * 6);
+    this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+    this.ears = Math.floor(Math.random() * 4);   // 0猫 1兔 2熊 3小鸡呆毛
+    this.face = Math.floor(Math.random() * 3);   // 0圆眼 1开心闭眼 2吐舌
+    this.sx = 1; this.sy = 1; this.squish = 0;
+    this.pressure = 0;                              // 肚子里浆的压力，攒满就爆
+    this.tough = 0.75 + Math.random() * 0.95;       // 每只皮的结实程度不一样
+    this.inTray = false; this.inNozzle = false;
+    this.wob = Math.random() * Math.PI * 2;
+    // 每颗珠子自己的可爱声线：一出生就定好，终身不变——全是可爱声，
+    // 有的姐姐声、有的小奶音，音高、语速、颤音各不同，一听就知道是谁在讲
+    var roll = Math.random();
+    var base = roll < 0.3 ? 365 + Math.random() * 105       // 可爱姐姐声
+      : roll < 0.72 ? 470 + Math.random() * 120             // 奶声奶气
+      : 590 + Math.random() * 130;                           // 小奶音，尖尖的
+    this.voice = {
+      base: base,
+      formant: 0.95 + (base - 365) / 355 * 0.42 + Math.random() * 0.07,
+      speed: 0.92 + Math.random() * 0.4,
+      vibrato: 9 + Math.random() * 8,
+      ttsPitch: Math.max(1.25, Math.min(2, 1.28 + (base - 365) / 355 * 0.72)),
+      ttsRate: 1.02 + Math.random() * 0.26
+    };
+    this.voiceIdx = Math.floor(Math.random() * 24);
+    this.talkUntil = 0;      // 讲话时嘴巴张开到什么时候
+  }
+  Mochi.prototype.draw = function () {
+    var r = this.r, c = this.color;
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.scale(this.sx, this.sy);
+    // 耳朵
+    ctx.fillStyle = c.body; ctx.strokeStyle = c.dark; ctx.lineWidth = 2; ctx.lineJoin = 'round';
+    if (this.ears === 0) {           // 猫耳
+      ctx.beginPath();
+      ctx.moveTo(-r * .72, -r * .45); ctx.lineTo(-r * .62, -r * 1.02); ctx.lineTo(-r * .18, -r * .78);
+      ctx.moveTo(r * .72, -r * .45); ctx.lineTo(r * .62, -r * 1.02); ctx.lineTo(r * .18, -r * .78);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = c.blush;
+      ctx.beginPath();
+      ctx.moveTo(-r * .6, -r * .58); ctx.lineTo(-r * .55, -r * .86); ctx.lineTo(-r * .32, -r * .7);
+      ctx.moveTo(r * .6, -r * .58); ctx.lineTo(r * .55, -r * .86); ctx.lineTo(r * .32, -r * .7);
+      ctx.closePath(); ctx.fill();
+    } else if (this.ears === 1) {    // 兔耳
+      ctx.beginPath();
+      ctx.ellipse(-r * .42, -r * 1.05, r * .2, r * .48, -0.22, 0, Math.PI * 2);
+      ctx.ellipse(r * .42, -r * 1.05, r * .2, r * .48, 0.22, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = c.blush; ctx.globalAlpha = .8;
+      ctx.beginPath();
+      ctx.ellipse(-r * .42, -r * 1.02, r * .09, r * .3, -0.22, 0, Math.PI * 2);
+      ctx.ellipse(r * .42, -r * 1.02, r * .09, r * .3, 0.22, 0, Math.PI * 2);
+      ctx.fill(); ctx.globalAlpha = 1;
+    } else if (this.ears === 2) {    // 熊耳
+      ctx.beginPath();
+      ctx.arc(-r * .6, -r * .62, r * .32, 0, Math.PI * 2);
+      ctx.arc(r * .6, -r * .62, r * .32, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = c.blush; ctx.globalAlpha = .75;
+      ctx.beginPath();
+      ctx.arc(-r * .6, -r * .62, r * .15, 0, Math.PI * 2);
+      ctx.arc(r * .6, -r * .62, r * .15, 0, Math.PI * 2);
+      ctx.fill(); ctx.globalAlpha = 1;
+    } else {                          // 呆毛
+      ctx.strokeStyle = c.dark; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0, -r * .95); ctx.quadraticCurveTo(r * .08, -r * 1.3, r * .34, -r * 1.26);
+      ctx.stroke();
+    }
+    // 身体（渐变果冻感）
+    var grad = ctx.createRadialGradient(-r * .35, -r * .4, r * .2, 0, 0, r * 1.15);
+    grad.addColorStop(0, c.light); grad.addColorStop(0.55, c.body); grad.addColorStop(1, c.body);
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = c.dark; ctx.lineWidth = 2; ctx.stroke();
+    // 高光
+    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    ctx.beginPath(); ctx.ellipse(-r * .34, -r * .42, r * .26, r * .12, -0.55, 0, Math.PI * 2); ctx.fill();
+    // 腮红
+    ctx.fillStyle = c.blush; ctx.globalAlpha = .65;
+    ctx.beginPath();
+    ctx.ellipse(-r * .48, r * .16, r * .19, r * .1, 0, 0, Math.PI * 2);
+    ctx.ellipse(r * .48, r * .16, r * .19, r * .1, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.globalAlpha = 1;
+    // 压力大了：肚子里的浆透出来、皮裂开、浆往外漏
+    var pr = this.pressure / this.tough;
+    if (pr > 0.38) {
+      var swell = Math.min(1, (pr - 0.38) / 0.62);
+      ctx.fillStyle = c.jam; ctx.globalAlpha = 0.28 + swell * 0.5;
+      ctx.beginPath();
+      ctx.ellipse(0, r * 0.34, r * (0.3 + swell * 0.34), r * (0.2 + swell * 0.26), 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.globalAlpha = 1;
+      if (pr > 0.62) {
+        ctx.strokeStyle = c.jam; ctx.lineWidth = 2; ctx.lineCap = 'round';
+        ctx.beginPath();   // 裂纹
+        ctx.moveTo(-r * .12, r * .3); ctx.lineTo(r * .02, r * .46); ctx.lineTo(-r * .08, r * .62);
+        ctx.moveTo(r * .3, r * .18); ctx.lineTo(r * .2, r * .36); ctx.lineTo(r * .34, r * .5);
+        ctx.stroke();
+        ctx.fillStyle = c.jam;   // 漏出来的一滴浆，越接近爆越大
+        var drip = r * (0.1 + swell * 0.16);
+        ctx.beginPath();
+        ctx.ellipse(-r * .05, r * (0.72 + swell * 0.22), drip * 0.72, drip * 1.25, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    // 脸
+    ctx.strokeStyle = '#5a3d4e'; ctx.fillStyle = '#5a3d4e';
+    ctx.lineWidth = 2.1; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    if (this.squish > 0.34 || this.inNozzle) {       // > < 挤扁脸
+      ctx.beginPath();
+      ctx.moveTo(-r * .4, -r * .16); ctx.lineTo(-r * .2, -r * .03); ctx.lineTo(-r * .4, r * .1);
+      ctx.moveTo(r * .4, -r * .16); ctx.lineTo(r * .2, -r * .03); ctx.lineTo(r * .4, r * .1);
+      ctx.stroke();
+      ctx.beginPath();                                // 波浪嘴
+      ctx.moveTo(-r * .16, r * .26);
+      ctx.quadraticCurveTo(-r * .08, r * .16, 0, r * .26);
+      ctx.quadraticCurveTo(r * .08, r * .36, r * .16, r * .26);
+      ctx.stroke();
+    } else if (this.face === 1) {                     // ^ ^ 开心
+      ctx.beginPath();
+      ctx.arc(-r * .3, r * .02, r * .13, Math.PI * 1.08, Math.PI * 1.92);
+      ctx.arc(r * .3, r * .02, r * .13, Math.PI * 1.08, Math.PI * 1.92);
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, r * .12, r * .15, 0.15, Math.PI - 0.15); ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.arc(-r * .29, -r * .05, r * .115, 0, Math.PI * 2);
+      ctx.arc(r * .29, -r * .05, r * .115, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      ctx.arc(-r * .325, -r * .09, r * .04, 0, Math.PI * 2);
+      ctx.arc(r * .255, -r * .09, r * .04, 0, Math.PI * 2);
+      ctx.fill();
+      if (this.face === 2) {                          // 吐舌
+        ctx.strokeStyle = '#5a3d4e';
+        ctx.beginPath(); ctx.arc(0, r * .1, r * .13, 0.1, Math.PI - 0.1); ctx.stroke();
+        ctx.fillStyle = '#ff8fab';
+        ctx.beginPath(); ctx.ellipse(r * .05, r * .27, r * .09, r * .12, 0.15, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.arc(0, r * .08, r * .14, 0.2, Math.PI - 0.2); ctx.stroke();
+      }
+    }
+    // 正在讲话：嘴巴一张一合，舌头都看得见
+    if (performance.now() < this.talkUntil) {
+      var open = 0.5 + 0.5 * Math.abs(Math.sin(frame * 0.55 + this.wob * 3));
+      ctx.fillStyle = '#8a3b57';
+      ctx.beginPath();
+      ctx.ellipse(0, r * 0.24, r * 0.13, r * (0.05 + open * 0.13), 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ff8fab';
+      ctx.beginPath();
+      ctx.ellipse(0, r * (0.27 + open * 0.05), r * 0.085, r * 0.05, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  };
+
+  function spawnOne() {
+    if (balls.length >= MAX_BALLS) return false;
+    var x = BOX_L + 34 + Math.random() * (BOX_R - BOX_L - 68);
+    var y = pressY + PLATE_H + 30 + Math.random() * 26;
+    var b = new Mochi(x, y);
+    b.vy = 1.5;
+    balls.push(b);
+    return true;
+  }
+  // 开局塞满：整齐码放 + 抖动，看起来超级挤
+  (function initialFill() {
+    for (var row = 0; row < 8; row++) {
+      for (var col = 0; col < 6; col++) {
+        var x = 76 + col * 50 + (row % 2 ? 10 : -4) + (Math.random() - .5) * 7;
+        var y = 170 + row * 33 + (Math.random() - .5) * 7;
+        if (x > BOX_R - 26) x = BOX_R - 26;
+        balls.push(new Mochi(x, y, 23 + Math.random() * 4));
+      }
+    }
+    for (var t = 0; t < 7; t++) {
+      var tb = new Mochi(58 + t * 47 + (Math.random() - .5) * 8, 544 + (Math.random() - .5) * 6, 21 + Math.random() * 4);
+      tb.inTray = true;
+      balls.push(tb);
+    }
+  })();
+
+  /* ---------------- 粒子与飘字 ---------------- */
+  function burstParticles(x, y, color, n) {
+    for (var i = 0; i < (n || 12); i++) {
+      var a = Math.random() * Math.PI * 2, spd = 1.6 + Math.random() * 4.2;
+      particles.push({
+        x: x, y: y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 1.6,
+        r: 3 + Math.random() * 5.5, color: color, life: 1,
+        shape: Math.floor(Math.random() * 3), rot: Math.random() * Math.PI
+      });
+    }
+  }
+  function floater(x, y, text, color) {
+    floaters.push({ x: x, y: y, text: text, color: color || '#ff4f8f', life: 1, vy: -1.15 });
+    if (floaters.length > 14) floaters.shift();
+  }
+  // 汁糊在玻璃上的一大滩：主体 + 放射浆丝 + 周围溅开的小滴，粘住不掉、慢慢往下淌
+  function addSplat(x, y, r, color, layer) {
+    // 只有贴得非常近的小滴才并进旧滩养大它；其余一律新糊一层，
+    // 颜色一层压一层重叠累积，玻璃越爆越脏，永远不自动消失。
+    if (r < 11) {
+      for (var m = 0; m < splats.length; m++) {
+        var old = splats[m];
+        if (old.layer !== layer) continue;
+        var near = layer === 'puddle'
+          ? (Math.abs(old.y - y) < 16 && Math.abs(old.x - x) < (old.r + r) * 0.65)
+          : (Math.hypot(old.x - x, old.y - y) < (old.r + r) * 0.42);
+        if (near) {
+          old.r = Math.min(96, old.r + r * 0.3);
+          old.x += (x - old.x) * 0.15;
+          if (layer === 'glass') old.y += (y - old.y) * 0.1;
+          old.drip = Math.max(old.drip, layer === 'glass' ? 42 : 0);
+          return;
+        }
+      }
+    }
+    var blobs = [];
+    for (var i = 0; i < 7; i++) {
+      var a = Math.random() * Math.PI * 2, d = Math.random() * r * 0.78;
+      blobs.push({ dx: Math.cos(a) * d, dy: Math.sin(a) * d * 0.78, r: r * (0.3 + Math.random() * 0.38) });
+    }
+    // 喷到玻璃上炸开的放射浆丝，末端挂着小滴
+    var tendrils = [];
+    if (layer === 'glass' && r >= 15) {
+      for (var ti = 0; ti < 6; ti++) {
+        var ta = Math.random() * Math.PI * 2;
+        tendrils.push({
+          dx: Math.cos(ta) * r * (0.95 + Math.random() * 0.95),
+          dy: Math.sin(ta) * r * (0.8 + Math.random() * 0.85),
+          w: r * (0.15 + Math.random() * 0.15)
+        });
+      }
+    }
+    // 主滩周围溅开、粘在玻璃上的小汁滴
+    var sats = [];
+    if (layer === 'glass') {
+      var satN = r >= 15 ? 8 : 3;
+      for (var si2 = 0; si2 < satN; si2++) {
+        var sa = Math.random() * Math.PI * 2, sd = r * (1.05 + Math.random() * 1.05);
+        sats.push({ dx: Math.cos(sa) * sd, dy: Math.sin(sa) * sd * 0.85, r: 1.8 + Math.random() * r * 0.17 });
+      }
+    }
+    // 浆渍只增不减（清洁除外）；实在糊满了就并进最近的一滩继续长大，不删旧的
+    if (splats.length >= 380) {
+      var best = null, bestD = 1e9;
+      for (var q = 0; q < splats.length; q++) {
+        if (splats[q].layer !== layer) continue;
+        var dd = Math.hypot(splats[q].x - x, splats[q].y - y);
+        if (dd < bestD) { bestD = dd; best = splats[q]; }
+      }
+      if (best) {
+        best.r = Math.min(104, best.r + r * 0.34);
+        best.x += (x - best.x) * 0.2; best.y += (y - best.y) * 0.2;
+        best.color = color;
+        best.drip = Math.max(best.drip, layer === 'glass' ? 60 : 0);
+        return;
+      }
+    }
+    splats.push({
+      x: x, y: y, r: r, color: color, layer: layer, blobs: blobs,
+      tendrils: tendrils, sats: sats, life: 1,
+      // 粘在玻璃上先挂住，再拖着长尾巴慢慢往下淌好长一段
+      drip: layer === 'glass' ? 55 + Math.random() * 115 : 0, flow: 0,
+      slide: 0.34 + Math.random() * 0.52, phase: Math.random() * 6.28,
+      maxY: y > 470 ? 576 : 446, dropped: false
+    });
+  }
+  // 爆浆本体：爆得超凶——一大滩汁直接糊上前面玻璃，浆像喷泉一样炸满罐，
+  // 还有一蓬汁朝你喷过来粘在玻璃上，再顺着玻璃慢慢往下淌
+  function burstGoo(b) {
+    var jam = b.color.jam;
+    // 主滩：罐里爆的直接糊在前面玻璃上，超大一滩
+    addSplat(b.x, b.y, b.inTray ? b.r * 1.4 : b.r * 1.6, jam, b.inTray ? 'puddle' : 'glass');
+    // 周围再糊几滩，玻璃一下子脏一大片
+    var sideN = b.inTray ? 3 : 5;
+    for (var s = 0; s < sideN; s++) {
+      var sa = Math.random() * Math.PI * 2, sd = 34 + Math.random() * 68;
+      var sx = b.x + Math.cos(sa) * sd, sy = b.y + Math.sin(sa) * sd * 0.82;
+      if (b.inTray) {
+        sx = Math.max(TRAY_L + 16, Math.min(TRAY_R - 16, sx));
+        sy = Math.max(508, Math.min(568, sy));
+      } else {
+        sx = Math.max(BOX_L + 14, Math.min(BOX_R - 14, sx));
+        sy = Math.max(80, Math.min(438, sy));
+      }
+      addSplat(sx, sy, 12 + Math.random() * 13, jam, 'glass');
+    }
+    trayJamColor = jam;
+    trayJam = Math.min(1, trayJam + (b.inTray ? 0.11 : 0.07));
+    // 一大蓬浆液喷出来，喷得满罐都是
+    for (var i = 0; i < 118; i++) {
+      var a = Math.random() * Math.PI * 2;
+      var spd = 1.6 + Math.pow(Math.random(), 0.5) * 9.6;
+      var isJam = Math.random() < 0.88;
+      particles.push({
+        x: b.x + Math.cos(a) * b.r * 0.3, y: b.y + Math.sin(a) * b.r * 0.3,
+        vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 3.1,
+        r: 2.4 + Math.random() * 7.6, color: isJam ? jam : b.color.body,
+        life: 1, goo: true, jam: isJam, rot: a
+      });
+    }
+    // 大坨浆块飞得慢、落得重，砸下去就是一大滩
+    for (var j = 0; j < 22; j++) {
+      var a2 = Math.random() * Math.PI * 2, s2 = 1 + Math.random() * 3.8;
+      particles.push({
+        x: b.x, y: b.y, vx: Math.cos(a2) * s2, vy: Math.sin(a2) * s2 - 3.9,
+        r: 7 + Math.random() * 8.5, color: jam, life: 1, goo: true, jam: true, rot: a2
+      });
+    }
+    // 朝前面玻璃喷过来的汁：越飞越大，啪地粘在玻璃上糊成一滩
+    var stickN = b.inTray ? 18 : 30;
+    for (var k = 0; k < stickN; k++) {
+      var ka = Math.random() * Math.PI * 2, ks = 2.2 + Math.random() * 5.4;
+      var kr = 2.6 + Math.random() * 4.4;
+      particles.push({
+        x: b.x, y: b.y, vx: Math.cos(ka) * ks, vy: Math.sin(ka) * ks - 0.8,
+        r: kr, color: jam, life: 1, goo: true, jam: true, rot: ka,
+        stick: true, stickLife: 8 + Math.floor(Math.random() * 13),
+        stickR: kr * (2.3 + Math.random() * 1.2), tray: b.inTray
+      });
+    }
+    // 粘在玻璃上往下淌的汁滴，拖着湿痕一路流到漏斗
+    if (!b.inTray) {
+      for (var d = 0; d < 7; d++) {
+        particles.push({
+          x: Math.max(BOX_L + 14, Math.min(BOX_R - 14, b.x + (Math.random() - 0.5) * 150)),
+          y: Math.max(84, Math.min(420, b.y + (Math.random() - 0.5) * 90)),
+          vx: 0, vy: 0.4 + Math.random() * 0.9,
+          r: 3 + Math.random() * 3.2, color: jam, life: 1,
+          goo: true, jam: true, slide: true, phase: Math.random() * 6.28, rot: 0
+        });
+      }
+    }
+    // 爆完不是一下就没了：破口继续往外淌浆，淌好一阵才停
+    emitters.push({
+      x: b.x, y: b.y, r: b.r, color: jam, inTray: b.inTray,
+      life: 62 + Math.random() * 34, maxLife: 96
+    });
+    if (emitters.length > 16) emitters.splice(0, emitters.length - 16);
+  }
+  function popBall(b, silent) {
+    var idx = balls.indexOf(b);
+    if (idx < 0) return;
+    balls.splice(idx, 1);
+    burstCount++; score += 50;
+    burstGoo(b);
+    burstParticles(b.x, b.y, b.color.body, 7);
+    var words = ['哎呀呀！', '别挤我啦！', '好挤呀！', '我要扁啦！', '别挤了别挤了！'];
+    floater(b.x, b.y - b.r - 6, words[Math.floor(Math.random() * words.length)], b.color.jam);
+    if (!reduceMotion) shake = Math.max(shake, 4.4);
+    if (!silent) {
+      splatSnd(); buzz([24, 30, 18]);
+      chorus(6, 'burst', 0.95, 800);   // 旁边的珠子一起喊别挤了
+    }
+    // 浆溅到邻居身上，邻居压力跟着涨——本来就快爆的会被溅爆，连环爆浆
+    for (var i = 0; i < balls.length; i++) {
+      var n = balls[i];
+      var d = Math.hypot(n.x - b.x, n.y - b.y);
+      if (d < b.r * 3.1) {
+        n.squish = Math.min(0.65, n.squish + 0.34);
+        n.pressure += 0.46 * (1 - d / (b.r * 3.1));
+        if (n.pressure >= n.tough && pendingPops.indexOf(n) < 0) pendingPops.push(n);
+      }
+    }
+  }
+
+  /* ---------------- 物理 ---------------- */
+  function funnelFloorY(x) {
+    var t = Math.min(1, Math.abs(x - CENTER) / ((BOX_R - BOX_L) / 2));
+    return FUNNEL_CY - t * 48;
+  }
+  function pressing() { return holding || performance.now() < autoPressUntil; }
+  function nozzleOpen() { return pressY > PRESS_REST + 62; }
+
+  function update() {
+    frame++;
+    if (particles.length > 760) particles.splice(0, particles.length - 760);   // 浆粒太多先清最旧的，不卡
+    // 压板 vs 团子反弹：罐里越满、压得越深，团子顶回去的力越大。
+    // 一直按住用力，劲慢慢攒起来才能一点点压下去；一松手压板就被弹回去。
+    var jarN = jarCount();
+    var full = Math.max(0, Math.min(1.35, jarN / 68));
+    var depth = Math.max(0, Math.min(1, (pressY - PRESS_REST) / (PRESS_MAX - PRESS_REST)));
+    if (pressing()) {
+      pressEffort = Math.min(1, pressEffort + Math.max(0.004, 0.0075 - full * 0.0025));
+    } else {
+      pressEffort = Math.max(0, pressEffort - 0.02);
+    }
+    var drive = pressing() ? 2.0 + pressEffort * 2.3 : 0;
+    var resist = (full * full * 4.6 + full * 0.8) * Math.pow(depth, 1.3);
+    var targetVel;
+    if (pressing()) {
+      // 劲不够时压板不但压不下去，还会被团子顶得往回退
+      targetVel = Math.max(-2.4, Math.min(3.2, drive - resist));
+    } else {
+      // 松手弹簧式弹回去，越满压得越深弹得越凶
+      targetVel = -Math.min(11, 4.2 + full * depth * 6.5);
+    }
+    pressVel += (targetVel - pressVel) * (pressing() ? 0.18 : 0.3);
+    // 团子隔一阵集体发力，把压板顶回去一截——越满顶得越勤越凶
+    pressPulse--;
+    if (pressPulse <= 0) {
+      pressPulse = Math.max(22, 40 + Math.random() * 34 - full * 12);
+      if (pressing() && full > 0.58 && depth > 0.1) {
+        pressVel -= (0.7 + full * 1.5) * (0.45 + depth) * (reduceMotion ? 0.4 : 1);
+        if (!reduceMotion) shake = Math.max(shake, 1 + struggle * 2.2);
+        buzz(14);
+        squeakTight(0.65 + tightness() * 0.35, 0.13);
+        chorus(7, 'full', 1, 1300);   // 集体顶回去时每颗珠子一起喊
+        var plateBotTmp = pressY + PLATE_H;
+        for (var bi2 = 0; bi2 < balls.length; bi2++) {
+          var bb = balls[bi2];
+          if (!bb.inTray && bb.y < plateBotTmp + 76) {
+            bb.vy -= 0.9 + Math.random() * 0.9;
+            bb.squish = Math.min(0.68, bb.squish + 0.26);
+          }
+        }
+        if (full > 0.75 && performance.now() - lastResistFloater > 2600) {
+          lastResistFloater = performance.now();
+          var resistWords = ['别挤了别挤了！', '我压不下去啦！', '好挤呀好挤呀！'];
+          floater(CENTER, Math.max(64, pressY - 16), resistWords[Math.floor(Math.random() * resistWords.length)], '#9a72d6');
+          speakLine(['别挤了别挤了！', '好挤呀！', '已经满了！'][Math.floor(Math.random() * 3)], 2600);
+        }
+      }
+    }
+    pressY += pressVel;
+    if (pressY >= PRESS_MAX) {
+      pressY = PRESS_MAX;
+      if (pressing()) { shake = reduceMotion ? 0 : 2.2; if (frame % 22 === 0) { score += 3; } }
+    }
+    if (pressY <= PRESS_REST) pressY = PRESS_REST;
+    // 挣扎程度：按住时越满、压得越深、越顶不过团子，压板抖得越厉害
+    var targetStruggle = pressing()
+      ? Math.max(0, Math.min(1, (full - 0.45) * depth * 1.9 + Math.max(0, resist - drive) * 0.12))
+      : 0;
+    struggle += (targetStruggle - struggle) * 0.12;
+    if (pressing() && jarN > 0) {
+      squeezeSnd++;
+      var tightNow = tightness();
+      // 压着就一直吱吱挤，越挤满声音越窄越紧越高；挣扎时吱得更勤
+      if (squeezeSnd % (struggle > 0.55 ? 9 : 13) === 0) squeakTight(tightNow, 0.065 + tightNow * 0.075);
+      if (squeezeSnd % 30 === 0) buzz(8);
+      // 团子偶尔叹气抱怨，挤得越满越常抱怨、声音越明显
+      if (frame % 34 === 0 && Math.random() < 0.15 + tightNow * 0.52) sighSnd(tightNow > 0.72);
+      // 压着的时候每颗珠子轮流自己喊，越挤满同时喊的珠子越多、越凶
+      if (frame % 34 === 0 && Math.random() < 0.45 + tightNow * 0.55) {
+        chorus(4 + Math.round(tightNow * 7), tightNow > 0.78 ? 'full' : 'squeeze', 0.5 + tightNow * 0.5, 780);
+      }
+    }
+    var plateBot = pressY + PLATE_H;
+    var open = nozzleOpen();
+
+    // 按住「一键塞满」不放：一直出、一直出，出到挤满为止
+    if (fillHolding && performance.now() - fillStart > 260) {
+      if (balls.length + spawnQueue >= MAX_BALLS) fillFull();
+      else if (frame % 4 === 0) spawnQueue++;
+    }
+    // 塞满队列：哗啦啦掉进来
+    if (spawnQueue > 0) {
+      spawnTimer--;
+      if (spawnTimer <= 0) {
+        spawnTimer = 3;
+        if (spawnOne()) {
+          spawnQueue--;
+          if (spawnQueue % 4 === 0) popSnd(420 + Math.random() * 160);
+          // 越塞越满，新团子挤进去时吱吱响，里面的团子开始抱怨
+          if (balls.length > 78 && Math.random() < 0.42) squeakTight(balls.length / MAX_BALLS, 0.1);
+          if (balls.length > 80 && Math.random() < 0.16) chorus(4, 'squeeze', 0.8, 1400);
+          if (balls.length > 88 && Math.random() < 0.09) sighSnd(balls.length > 96);
+        }
+        else spawnQueue = 0;
+      }
+    }
+    // 连环爆浆队列
+    if (burstQueue.length) {
+      burstTimer--;
+      if (burstTimer <= 0) { burstTimer = 5; popBall(burstQueue.shift()); }
+    }
+    // 被溅爆的邻居，隔几帧一个接一个爆（连环感）
+    if (pendingPops.length && frame % 6 === 0) popBall(pendingPops.shift());
+    // 破口持续往外淌浆：先粗后细，淌到停
+    for (var ei = emitters.length - 1; ei >= 0; ei--) {
+      var em = emitters[ei];
+      em.life--;
+      if (em.life <= 0) { emitters.splice(ei, 1); continue; }
+      var pour = em.life > em.maxLife * 0.45 ? 6 : 3;
+      for (var pn = 0; pn < pour && particles.length < 1100; pn++) {
+        particles.push({
+          x: em.x + (Math.random() - 0.5) * em.r * 1.05,
+          y: em.y + (Math.random() - 0.5) * 8,
+          vx: (Math.random() - 0.5) * 1.9, vy: 1.1 + Math.random() * 2.6,
+          r: 3 + Math.random() * 6, color: em.color,
+          life: 1, goo: true, jam: true, rot: 0
+        });
+      }
+    }
+    if (cleanFlash > 0) cleanFlash = Math.max(0, cleanFlash - 0.016);
+
+    var pointerList = [];
+    for (var id in pointers) pointerList.push(pointers[id]);
+    if (rubCooldown > 0) rubCooldown--;
+
+    for (var i = 0; i < balls.length; i++) {
+      var b = balls[i];
+      b.wob += 0.06;
+      b.vy += 0.36;
+      b.vx *= 0.965; b.vy *= 0.972;
+
+      // 手指揉捏
+      for (var p = 0; p < pointerList.length; p++) {
+        var pt = pointerList[p];
+        var dx = b.x - pt.x, dy = b.y - pt.y;
+        var d = Math.hypot(dx, dy), reach = b.r + 40;
+        if (d < reach && d > 0.1) {
+          var push = (reach - d) * 0.16;
+          b.vx += (dx / d) * push; b.vy += (dy / d) * push;
+          b.squish = Math.min(0.65, b.squish + 0.16);
+          if (d < b.r + 16) b.pressure += 0.013;   // 用力揉，浆压越攒越高
+          if (rubCooldown === 0 && d < b.r + 14) {
+            rubCooldown = 14; score += 5; squeak(); buzz(6);
+            var rubLine = TALK_LINES.squeeze[Math.floor(Math.random() * TALK_LINES.squeeze.length)];
+            pigVoice(b, 'squeeze', 0.7, 0.95, rubLine);   // 被揉到的那颗自己讲
+            talkBubble(b, rubLine);
+            if (Math.random() < 0.35) speakLine(rubLine, 1650, b);
+            chorus(2, 'squeeze', 0.5, 1400);     // 旁边被挤到的跟着喊
+            if (Math.random() < .45) floater(pt.x, pt.y - 26, WORDS[Math.floor(Math.random() * WORDS.length)]);
+          }
+        }
+      }
+
+      b.x += b.vx; b.y += b.vy;
+      if (b.vx > 13) b.vx = 13; if (b.vx < -13) b.vx = -13;
+      if (b.vy > 15) b.vy = 15; if (b.vy < -13) b.vy = -13;
+
+      b.squish *= 0.885;
+      var stretch = Math.min(0.22, Math.abs(b.vy) * 0.018);
+      var targetSX = 1 + b.squish * 0.34 - stretch * 0.35 + Math.sin(b.wob) * 0.012;
+      var targetSY = 1 - b.squish * 0.3 + stretch * 0.5;
+      b.inNozzle = false;
+
+      if (!b.inTray) {
+        // 罐壁
+        if (b.x - b.r < BOX_L + 4) { b.x = BOX_L + 4 + b.r; b.vx = Math.abs(b.vx) * 0.45; }
+        if (b.x + b.r > BOX_R - 4) { b.x = BOX_R - 4 - b.r; b.vx = -Math.abs(b.vx) * 0.45; }
+        // 压板
+        if (b.y - b.r * 0.85 < plateBot && b.y > pressY - 10) {
+          b.y = plateBot + b.r * 0.85;
+          b.vy = Math.max(b.vy, Math.max(0.4, pressVel));
+          if (pressing()) b.squish = Math.min(0.7, b.squish + 0.2);
+        }
+        // 漏斗底与窄口
+        var dxc = b.x - CENTER;
+        var inChannel = Math.abs(dxc) < NOZZLE_HALF + 6 && b.y > FUNNEL_CY - 46;
+        var canPass = inChannel && (open || b.y > FUNNEL_CY - 6);
+        if (canPass) {
+          b.inNozzle = true;
+          b.x += (CENTER - b.x) * 0.16;          // 被窄口捏向中间
+          b.vx *= 0.8; b.vy += 0.55;              // 挤出去！
+          b.pressure += 0.01;                     // 窄口捏得太狠，皮薄的直接在口里爆浆
+          targetSX = 0.6; targetSY = 1.52; b.squish = 0.55;
+          if (b.y > 468) {
+            b.inTray = true; b.inNozzle = false;
+            b.vy = Math.max(b.vy, 3.2); b.vx += (Math.random() - .5) * 2.4;
+            score += 30;
+            popSnd(330 + Math.random() * 150); buzz(14);
+            squeakTight(0.45 + tightness() * 0.55, 0.14);   // 从窄口挤出来那一下，吱——
+            var exitLine = TALK_LINES.exit[Math.floor(Math.random() * TALK_LINES.exit.length)];
+            pigVoice(b, 'exit', 0.8, 1, exitLine);          // 挤出来的那颗自己喊
+            talkBubble(b, exitLine);
+            chorus(2, 'murmur', 0.5, 1600);                 // 罐里的跟着嘀咕两句
+            if (Math.random() < 0.22) sighSnd(tightness() > 0.75);
+            burstParticles(b.x, 472, b.color.body, 5);
+            floater(b.x, 452, '我挤出来啦！', '#ff4f8f');
+          }
+        } else {
+          var floorY = funnelFloorY(b.x);
+          if (b.y + b.r > floorY) {
+            b.y = floorY - b.r;
+            b.vy *= -0.22;
+            b.vx += -Math.sign(dxc || 1) * (pressing() ? 0.24 : 0.045);  // 按住液压就一直往窄口挤、一直出
+            if (pressing()) b.squish = Math.min(0.65, b.squish + 0.12);
+          }
+        }
+      } else {
+        // 盘子
+        if (b.x - b.r < TRAY_L + 8) { b.x = TRAY_L + 8 + b.r; b.vx = Math.abs(b.vx) * 0.5; }
+        if (b.x + b.r > TRAY_R - 8) { b.x = TRAY_R - 8 - b.r; b.vx = -Math.abs(b.vx) * 0.5; }
+        if (b.y + b.r > TRAY_BOT - 8) {
+          b.y = TRAY_BOT - 8 - b.r;
+          if (Math.abs(b.vy) > 1.6) { b.squish = 0.42; if (Math.abs(b.vy) > 3.4) popSnd(300 + Math.random() * 120); }
+          b.vy *= -0.4; b.vx *= 0.86;
+        }
+      }
+      b.sx += (targetSX - b.sx) * 0.28;
+      b.sy += (targetSY - b.sy) * 0.28;
+    }
+
+    // 团子互相挤压（3 遍，高密度）
+    for (var pass = 0; pass < 3; pass++) {
+      for (var a = 0; a < balls.length; a++) {
+        for (var c = a + 1; c < balls.length; c++) {
+          var A = balls[a], B = balls[c];
+          var ddx = B.x - A.x, ddy = B.y - A.y;
+          var dist = Math.hypot(ddx, ddy);
+          var minDist = A.r + B.r - 5;
+          if (dist < minDist && dist > 0.01) {
+            var overlap = (minDist - dist) * 0.5;
+            var nx = ddx / dist, ny = ddy / dist;
+            var wA = A.inNozzle ? 0.25 : 0.5, wB = B.inNozzle ? 0.25 : 0.5;
+            A.x -= nx * overlap * wA * 2 * 0.5; A.y -= ny * overlap * wA * 2 * 0.5;
+            B.x += nx * overlap * wB * 2 * 0.5; B.y += ny * overlap * wB * 2 * 0.5;
+            var pushF = overlap * 0.1;
+            A.vx -= nx * pushF; A.vy -= ny * pushF;
+            B.vx += nx * pushF; B.vy += ny * pushF;
+            if (overlap > 2.6) {
+              A.squish = Math.min(0.62, A.squish + 0.04);
+              B.squish = Math.min(0.62, B.squish + 0.04);
+            }
+          }
+        }
+      }
+    }
+
+    // 液压压着时挤得越扁，肚子里的浆压涨得越快；攒满——爆浆！
+    // （光是堆在一起挤扁不算，不然放着不动自己就爆了）
+    var toPop = [];
+    for (var pi = 0; pi < balls.length; pi++) {
+      var pb = balls[pi];
+      if (pressing() && pb.squish > 0.42) {
+        pb.pressure += (pb.squish - 0.4) * 0.05 * (1 + struggle * 0.9);
+      } else if (!pb.inNozzle && pb.pressure > 0) {
+        pb.pressure = Math.max(0, pb.pressure - 0.0022);   // 松开慢慢泄压
+      }
+      if (pb.pressure >= pb.tough) toPop.push(pb);
+    }
+    // 一帧最多爆两只，其余先泄一点压——继续压才会接着爆，不会一口气全没
+    for (var qi = 0; qi < toPop.length; qi++) {
+      if (qi < 2) popBall(toPop[qi]);
+      else toPop[qi].pressure = toPop[qi].tough * 0.92;
+    }
+
+    // 碰撞后再次钳制，团子绝不穿出罐壁/盘壁
+    for (var ci = 0; ci < balls.length; ci++) {
+      var cb = balls[ci];
+      var rx = cb.r * Math.min(cb.sx, 1.16);
+      if (!cb.inTray) {
+        if (!cb.inNozzle) {
+          if (cb.x < BOX_L + 4 + rx) cb.x = BOX_L + 4 + rx;
+          if (cb.x > BOX_R - 4 - rx) cb.x = BOX_R - 4 - rx;
+          var cf = funnelFloorY(cb.x);
+          if (cb.y + cb.r * 0.92 > cf && cb.y < FUNNEL_CY) cb.y = cf - cb.r * 0.92;
+        }
+      } else {
+        if (cb.x < TRAY_L + 8 + rx) cb.x = TRAY_L + 8 + rx;
+        if (cb.x > TRAY_R - 8 - rx) cb.x = TRAY_R - 8 - rx;
+        if (cb.y + cb.r > TRAY_BOT - 8) cb.y = TRAY_BOT - 8 - cb.r;
+      }
+    }
+
+    for (var k = particles.length - 1; k >= 0; k--) {
+      var pt2 = particles[k];
+      if (pt2.goo) {
+        // 朝前面玻璃喷来的汁：越飞越大越慢，啪地粘在玻璃上糊成一滩
+        if (pt2.stick) {
+          pt2.x += pt2.vx; pt2.y += pt2.vy;
+          pt2.vx *= 0.84; pt2.vy = pt2.vy * 0.84 + 0.07;
+          pt2.r *= 1.05;
+          pt2.stickLife--;
+          if (pt2.stickLife <= 0) {
+            var gx = pt2.tray
+              ? Math.max(TRAY_L + 14, Math.min(TRAY_R - 14, pt2.x))
+              : Math.max(BOX_L + 12, Math.min(BOX_R - 12, pt2.x));
+            var gy = pt2.tray
+              ? Math.max(506, Math.min(570, pt2.y))
+              : Math.max(78, Math.min(442, pt2.y));
+            addSplat(gx, gy, pt2.stickR, pt2.color, 'glass');
+            particles.splice(k, 1);
+          }
+          continue;
+        }
+        // 粘在玻璃上往下淌的汁滴：越淌越快，拖出一条湿痕，最后流进漏斗积到盘里
+        if (pt2.slide) {
+          pt2.vy = Math.min(3.4, pt2.vy + 0.07);
+          pt2.y += pt2.vy;
+          pt2.x += Math.sin(frame * 0.15 + pt2.phase) * 0.18;
+          if (frame % 5 === 0) addSplat(pt2.x, pt2.y - pt2.r, pt2.r * 1.2, pt2.color, 'glass');
+          if (pt2.y >= funnelFloorY(pt2.x) - 4) {
+            addSplat(pt2.x, funnelFloorY(pt2.x), pt2.r * 2.4, pt2.color, 'puddle');
+            trayJam = Math.min(1, trayJam + 0.004);
+            trayJamColor = pt2.color;
+            particles.splice(k, 1);
+          }
+          continue;
+        }
+        // 落在漏斗斜面上的浆不会停：顺着斜面往窄口流，流到口就滴进盘子积起来
+        if (pt2.flow) {
+          var dir = pt2.x < CENTER ? 1 : -1;
+          pt2.x += dir * pt2.flowSpd;
+          pt2.y = funnelFloorY(pt2.x) - pt2.r * 0.35;
+          if (Math.random() < 0.05) addSplat(pt2.x, pt2.y + 3, pt2.r * 1.5, pt2.color, 'puddle');
+          if (Math.abs(pt2.x - CENTER) < 11) {
+            pt2.flow = false; pt2.through = true;
+            pt2.vx = (Math.random() - 0.5) * 0.8; pt2.vy = 1.6;
+          }
+          continue;
+        }
+        pt2.vy += 0.3; pt2.vx *= 0.985; pt2.vy *= 0.99;
+        pt2.x += pt2.vx; pt2.y += pt2.vy;
+        if (pt2.vy < 0 && pt2.y < plateBot && pt2.y > pressY - 8 && pt2.x > BOX_L && pt2.x < BOX_R) {
+          addSplat(pt2.x, plateBot + 4, pt2.r * 2.1, pt2.color, 'glass');   // 浆喷到压板底
+          particles.splice(k, 1);
+          continue;
+        }
+        // 正对窄口的浆直接穿口而下，进盘子
+        if (!pt2.through && pt2.y > FUNNEL_CY - 34 && pt2.y < 470 && Math.abs(pt2.x - CENTER) < NOZZLE_HALF - 5) pt2.through = true;
+        var inTrayZone = pt2.through || pt2.y > 470;
+        var floor = inTrayZone ? TRAY_BOT - 12 : funnelFloorY(pt2.x) - 2;
+        if (pt2.vy > 0 && pt2.y >= floor) {
+          if (!inTrayZone && Math.abs(pt2.x - CENTER) > 15 && Math.random() < 0.78) {
+            pt2.flow = true;                       // 开始顺斜面往下流
+            pt2.flowSpd = 1.1 + Math.random() * 1.7;
+            pt2.y = floor;
+          } else {
+            addSplat(pt2.x, floor, pt2.r * 2.4, pt2.color, 'puddle');
+            if (inTrayZone && pt2.jam) {
+              trayJam = Math.min(1, trayJam + 0.0024);
+              trayJamColor = pt2.color;
+            }
+            particles.splice(k, 1);
+          }
+        } else if (pt2.y < 452 && (pt2.x <= BOX_L + 6 || pt2.x >= BOX_R - 6)) {
+          addSplat(Math.max(BOX_L + 8, Math.min(BOX_R - 8, pt2.x)), pt2.y, pt2.r * 2.1, pt2.color, 'glass');
+          particles.splice(k, 1);
+        } else if (pt2.y > H + 20 || pt2.x < -20 || pt2.x > W + 20) {
+          particles.splice(k, 1);
+        }
+        continue;
+      }
+      pt2.x += pt2.vx; pt2.y += pt2.vy; pt2.vy += 0.16; pt2.vx *= 0.97;
+      pt2.rot += 0.12; pt2.life -= 0.028;
+      if (pt2.life <= 0) particles.splice(k, 1);
+    }
+    // 汁糊到玻璃哪里就粘在哪里，永远不自动消失——只有按「清洁」才干净。
+    // 粘住的汁先挂一会儿，再黏黏地拖着长尾巴往下淌，淌完定在那里，越爆越脏；
+    // 大滩淌到底还会再坠下一滴，继续顺着玻璃往下流。
+    for (var si = 0; si < splats.length; si++) {
+      var sp = splats[si];
+      if (sp.layer === 'glass' && sp.drip > 0) {
+        var spSpeed = sp.slide * (0.5 + 0.5 * Math.abs(Math.sin(frame * 0.045 + sp.phase)));
+        if (spSpeed < 0.07) spSpeed = 0.07;
+        sp.y += spSpeed; sp.drip -= spSpeed;
+        sp.flow = Math.min(sp.r * 4.8, sp.flow + spSpeed * 1.2);
+        if (sp.y >= sp.maxY) { sp.y = sp.maxY; sp.drip = 0; }
+        if (sp.drip <= 0 && !sp.dropped) {
+          sp.dropped = true;
+          if (sp.r > 19 && sp.y < 400 && Math.random() < 0.6 && particles.length < 1000) {
+            particles.push({
+              x: sp.x, y: sp.y + sp.r * 0.6, vx: 0, vy: 0.7,
+              r: 3.2 + Math.random() * 3, color: sp.color, life: 1,
+              goo: true, jam: true, slide: true, phase: Math.random() * 6.28, rot: 0
+            });
+          }
+        }
+      }
+    }
+    for (var f = floaters.length - 1; f >= 0; f--) {
+      floaters[f].y += floaters[f].vy; floaters[f].life -= 0.016;
+      if (floaters[f].life <= 0) floaters.splice(f, 1);
+    }
+    for (var bb2 = bubbles.length - 1; bb2 >= 0; bb2--) {
+      bubbles[bb2].life -= 0.011;
+      if (bubbles[bb2].life <= 0 || balls.indexOf(bubbles[bb2].ball) < 0) bubbles.splice(bb2, 1);
+    }
+    // 平时罐里也热闹：塞得越满，珠子们越常各自小声讲「好挤哦」
+    if (audioCtx && frame % 120 === 0 && balls.length > 24
+        && Math.random() < 0.45 + tightness() * 0.5) {
+      chorus(2 + Math.floor(Math.random() * 3), 'murmur', 0.3 + tightness() * 0.4, 2000);
+    }
+    if (shake > 0) shake *= 0.82;
+  }
+
+  /* ---------------- 绘制 ---------------- */
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function jarPath() {
+    ctx.beginPath();
+    ctx.moveTo(BOX_L, BOX_T + 26);
+    ctx.quadraticCurveTo(BOX_L, BOX_T, BOX_L + 26, BOX_T);
+    ctx.lineTo(BOX_R - 26, BOX_T);
+    ctx.quadraticCurveTo(BOX_R, BOX_T, BOX_R, BOX_T + 26);
+    ctx.lineTo(BOX_R, 372);
+    ctx.quadraticCurveTo(BOX_R, 408, CENTER + NOZZLE_HALF + 16, 424);
+    ctx.lineTo(CENTER + NOZZLE_HALF + 6, 452);
+    ctx.lineTo(CENTER - NOZZLE_HALF - 6, 452);
+    ctx.lineTo(CENTER - NOZZLE_HALF - 16, 424);
+    ctx.quadraticCurveTo(BOX_L, 408, BOX_L, 372);
+    ctx.closePath();
+  }
+  function starPath(cx, cy, r, rot) {
+    ctx.beginPath();
+    for (var i = 0; i < 10; i++) {
+      var rad = i % 2 ? r * 0.52 : r;
+      var a = rot + i * Math.PI / 5 - Math.PI / 2;
+      var x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+  function heartPath(cx, cy, r) {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + r * 0.85);
+    ctx.bezierCurveTo(cx - r * 1.25, cy + r * 0.1, cx - r * 0.72, cy - r * 0.95, cx, cy - r * 0.3);
+    ctx.bezierCurveTo(cx + r * 0.72, cy - r * 0.95, cx + r * 1.25, cy + r * 0.1, cx, cy + r * 0.85);
+    ctx.closePath();
+  }
+  function overloadPct() {
+    var inJar = 0;
+    for (var i = 0; i < balls.length; i++) if (!balls[i].inTray) inJar++;
+    return { n: inJar, pct: Math.min(150, Math.round(inJar / 46 * 100)) };
+  }
+
+  function drawSplats(layer) {
+    var detailed = splats.length < 170;   // 糊得太满时省掉细枝末节，手机不卡，脏样照旧
+    for (var i = 0; i < splats.length; i++) {
+      var sp = splats[i];
+      if (sp.layer !== layer) continue;
+      var baseA = Math.min(0.94, sp.life * 1.15);
+      ctx.fillStyle = sp.color;
+      // 半透明的汁晕先糊开一圈，像汁在玻璃上摊开
+      if (detailed && layer === 'glass' && sp.r >= 15) {
+        ctx.globalAlpha = baseA * 0.3;
+        for (var hj = 0; hj < sp.blobs.length; hj++) {
+          var hb = sp.blobs[hj];
+          ctx.beginPath();
+          ctx.ellipse(sp.x + hb.dx * 1.25, sp.y + hb.dy * 1.25, hb.r * 1.45, hb.r * 1.2, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = baseA;
+      if (layer === 'glass' && sp.flow > 4) {
+        // 往下淌拖出的长尾巴：上面一条半透明湿痕，底下挂着一滴
+        ctx.globalAlpha = baseA * 0.55;
+        ctx.beginPath();
+        ctx.ellipse(sp.x, sp.y - sp.flow * 0.44, sp.r * 0.3, sp.flow * 0.56, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = baseA * 0.85;
+        ctx.beginPath();
+        ctx.ellipse(sp.x, sp.y - sp.flow * 0.3, sp.r * 0.17, sp.flow * 0.42, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = baseA;
+        ctx.beginPath();
+        ctx.ellipse(sp.x, sp.y + sp.r * 0.58, sp.r * 0.3, sp.r * 0.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // 喷到玻璃上炸开的放射浆丝
+      if (detailed && sp.tendrils && sp.tendrils.length) {
+        ctx.strokeStyle = sp.color;
+        ctx.lineCap = 'round';
+        ctx.globalAlpha = baseA * 0.8;
+        for (var tj = 0; tj < sp.tendrils.length; tj++) {
+          var td = sp.tendrils[tj];
+          ctx.lineWidth = td.w;
+          ctx.beginPath();
+          ctx.moveTo(sp.x, sp.y);
+          ctx.lineTo(sp.x + td.dx, sp.y + td.dy);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(sp.x + td.dx, sp.y + td.dy, td.w * 0.72, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = baseA;
+      }
+      // 主滩周围粘住的小汁滴
+      if (detailed && sp.sats && sp.sats.length) {
+        ctx.globalAlpha = baseA * 0.92;
+        for (var sj = 0; sj < sp.sats.length; sj++) {
+          var st = sp.sats[sj];
+          ctx.beginPath();
+          ctx.ellipse(sp.x + st.dx, sp.y + st.dy, st.r, st.r * 1.18, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = baseA;
+      }
+      for (var j = 0; j < sp.blobs.length; j++) {
+        var bl = sp.blobs[j];
+        ctx.beginPath();
+        ctx.ellipse(sp.x + bl.dx, sp.y + bl.dy, bl.r, bl.r * (layer === 'puddle' ? 0.42 : 0.82), 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // 汁面高光，湿乎乎亮晶晶
+      ctx.globalAlpha = Math.min(0.55, sp.life * 0.65);
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      ctx.ellipse(sp.x - sp.r * 0.28, sp.y - sp.r * 0.24, sp.r * 0.36, sp.r * 0.14, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+      if (layer === 'glass' && sp.r >= 15) {
+        ctx.globalAlpha = Math.min(0.7, sp.life * 0.8);
+        ctx.beginPath();
+        ctx.arc(sp.x + sp.r * 0.3, sp.y - sp.r * 0.34, Math.max(1.6, sp.r * 0.07), 0, Math.PI * 2);
+        ctx.arc(sp.x - sp.r * 0.52, sp.y + sp.r * 0.18, Math.max(1.3, sp.r * 0.055), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  // 一道浆柱：从破口哗哗往下淌，带波浪、带高光
+  function jamStream(x, y0, y1, width, color, alpha) {
+    if (y1 - y0 < 8 || width < 1.5) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    var steps = 7;
+    for (var s = 0; s <= steps; s++) {
+      var t = s / steps;
+      var sx = x + Math.sin(frame * 0.35 + t * 6) * width * 0.22 * t;
+      var sy = y0 + (y1 - y0) * t;
+      if (s === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = alpha * 0.55;
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = Math.max(1.5, width * 0.3);
+    ctx.beginPath();
+    ctx.moveTo(x - width * 0.22, y0 + 4);
+    ctx.quadraticCurveTo(x - width * 0.1, (y0 + y1) / 2, x - width * 0.18, y1 - 4);
+    ctx.stroke();
+    ctx.restore();
+  }
+  function drawStreams() {
+    for (var i = 0; i < emitters.length; i++) {
+      var em = emitters[i];
+      var ratio = Math.max(0, em.life / em.maxLife);
+      var width = em.r * (0.34 + ratio * 0.62);
+      var targetY = em.inTray ? TRAY_BOT - 16 : funnelFloorY(em.x) + 4;
+      jamStream(em.x, em.y, targetY, width, em.color, 0.55 + ratio * 0.4);
+      // 罐里爆的浆，顺漏斗汇到窄口，再成柱滴进盘子
+      if (!em.inTray) jamStream(CENTER, 448, TRAY_BOT - 18, width * 0.72, em.color, 0.4 + ratio * 0.45);
+    }
+  }
+  // 盘子里积起来的浆池：液面波浪、冒泡，团子下半身泡在浆里
+  function drawTrayJam() {
+    if (trayJam < 0.015) return;
+    var h = 7 + trayJam * 46;
+    var topY = TRAY_BOT - 8 - h;
+    ctx.save();
+    ctx.globalAlpha = 0.9;
+    ctx.fillStyle = trayJamColor;
+    ctx.beginPath();
+    ctx.moveTo(TRAY_L + 6, TRAY_BOT - 6);
+    ctx.lineTo(TRAY_L + 6, topY + 4);
+    for (var x = TRAY_L + 6; x <= TRAY_R - 6; x += 14) {
+      ctx.lineTo(x, topY + Math.sin(frame * 0.09 + x * 0.045) * 2.6);
+    }
+    ctx.lineTo(TRAY_R - 6, TRAY_BOT - 6);
+    ctx.closePath();
+    ctx.fill();
+    // 液面高光带
+    ctx.globalAlpha = 0.5;
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (var hx = TRAY_L + 16; hx <= TRAY_R - 16; hx += 14) {
+      var hy = topY + Math.sin(frame * 0.09 + hx * 0.045) * 2.6 + 2;
+      if (hx === TRAY_L + 16) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+    }
+    ctx.stroke();
+    // 浆里冒的泡泡
+    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = '#fff';
+    for (var bi = 0; bi < 9; bi++) {
+      var bx = TRAY_L + 30 + ((bi * 83 + Math.floor(frame * 0.4)) % (TRAY_R - TRAY_L - 60));
+      var by = topY + 6 + ((bi * 29) % Math.max(8, h - 12));
+      ctx.beginPath(); ctx.arc(bx, by, 2 + (bi % 3), 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    if (shake > 0.25) ctx.translate((Math.random() - .5) * shake * 2, (Math.random() - .5) * shake * 2);
+
+    // 背景泡泡与星星
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, 'rgba(255,255,255,0.55)');
+    bg.addColorStop(1, 'rgba(255,255,255,0.12)');
+    ctx.fillStyle = bg; rr(2, 2, W - 4, H - 4, 26); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    var bgDots = [[24, 120, 7], [378, 170, 9], [18, 300, 5], [384, 330, 6], [30, 452, 6], [372, 462, 7]];
+    for (var bi = 0; bi < bgDots.length; bi++) {
+      ctx.beginPath(); ctx.arc(bgDots[bi][0], bgDots[bi][1] + Math.sin(frame * 0.02 + bi) * 4, bgDots[bi][2], 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = '#ffd94d';
+    starPath(26, 66, 11, frame * 0.01); ctx.fill();
+    starPath(376, 84, 9, -frame * 0.012); ctx.fill();
+    starPath(368, 486, 8, frame * 0.01); ctx.fill();
+
+    // 盘子（后壁）
+    var trayGrad = ctx.createLinearGradient(0, TRAY_TOP, 0, H);
+    trayGrad.addColorStop(0, '#ffc7dd'); trayGrad.addColorStop(1, '#e8b7f2');
+    ctx.fillStyle = trayGrad;
+    rr(TRAY_L, TRAY_TOP, TRAY_R - TRAY_L, TRAY_BOT - TRAY_TOP + 8, 20); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+    rr(TRAY_L + 10, TRAY_TOP + 8, TRAY_R - TRAY_L - 20, 30, 14); ctx.fill();
+    drawSplats('puddle');   // 盘子/漏斗里糊着的浆，在团子底下
+
+    // 罐子背板
+    var glass = ctx.createLinearGradient(0, BOX_T, 0, 452);
+    glass.addColorStop(0, 'rgba(220,243,255,0.5)');
+    glass.addColorStop(0.6, 'rgba(255,232,243,0.38)');
+    glass.addColorStop(1, 'rgba(255,214,233,0.5)');
+    ctx.fillStyle = glass; jarPath(); ctx.fill();
+
+    // 窄口通道（团子后面）
+    ctx.fillStyle = 'rgba(255,182,213,0.75)';
+    rr(CENTER - NOZZLE_HALF - 8, 408, (NOZZLE_HALF + 8) * 2, 62, 10); ctx.fill();
+
+    // 团子：先罐里，后盘里
+    var i, b;
+    for (i = 0; i < balls.length; i++) { b = balls[i]; if (!b.inTray) b.draw(); }
+    for (i = 0; i < balls.length; i++) { b = balls[i]; if (b.inTray) b.draw(); }
+    drawTrayJam();          // 盘子里积起来的浆池
+    drawStreams();          // 破口淌出的浆柱 + 窄口滴进盘子的浆柱
+
+    // 液压压板（太满被团子顶着时，抖着挣扎、微微歪斜）
+    var ov = overloadPct();
+    ctx.save();
+    if (struggle > 0.04 && !reduceMotion) {
+      var jx = (Math.random() - 0.5) * struggle * 3.6;
+      var jy = (Math.random() - 0.5) * struggle * 2.6;
+      ctx.translate(CENTER + jx, pressY + PLATE_H / 2 + jy);
+      ctx.rotate(Math.sin(frame * 0.85) * struggle * 0.014);
+      ctx.translate(-CENTER, -(pressY + PLATE_H / 2));
+    }
+    // 活塞柱
+    ctx.fillStyle = '#b794e8';
+    rr(CENTER - 17, 6, 34, pressY - 2, 8); ctx.fill();
+    ctx.fillStyle = '#cdb0f2';
+    rr(CENTER - 26, Math.max(8, pressY - 26), 52, 22, 9); ctx.fill();
+    ctx.strokeStyle = '#9a72d6'; ctx.lineWidth = 2.5; ctx.stroke();
+    // 星星徽章
+    ctx.save();
+    ctx.translate(CENTER, Math.max(30, pressY - 15));
+    ctx.fillStyle = '#ffb3d1'; ctx.strokeStyle = '#e8873a'; ctx.lineWidth = 2.5;
+    starPath(0, 0, 19, Math.sin(frame * 0.03) * 0.08); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#5a3d4e';
+    ctx.beginPath(); ctx.arc(-4.5, -1, 1.9, 0, Math.PI * 2); ctx.arc(4.5, -1, 1.9, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#5a3d4e'; ctx.lineWidth = 1.7; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(0, 2.5, 4.2, 0.2, Math.PI - 0.2); ctx.stroke();
+    ctx.restore();
+    // 压板本体
+    var plateGrad = ctx.createLinearGradient(0, pressY, 0, pressY + PLATE_H);
+    plateGrad.addColorStop(0, '#d9c2ff'); plateGrad.addColorStop(0.5, '#b794e8'); plateGrad.addColorStop(1, '#9a72d6');
+    ctx.fillStyle = plateGrad;
+    rr(BOX_L + 5, pressY, BOX_R - BOX_L - 10, PLATE_H, 16); ctx.fill();
+    ctx.strokeStyle = '#7e56bd'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    rr(BOX_L + 16, pressY + 5, BOX_R - BOX_L - 32, 13, 7); ctx.fill();
+    // 超载计量条（海报同款）
+    ctx.fillStyle = '#fff';
+    ctx.font = '900 12.5px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('超载塞爆！MAXIMUM OVERLOAD', CENTER - 22, pressY + 17);
+    ctx.fillStyle = '#ffe14d';
+    ctx.font = '900 14px "Arial Rounded MT Bold",sans-serif';
+    ctx.fillText(ov.pct + '%', CENTER + 128, pressY + 17);
+    var barX = CENTER - 108, barW = 216, barY = pressY + 28;
+    ctx.fillStyle = 'rgba(90,50,130,0.45)';
+    rr(barX, barY, barW, 11, 6); ctx.fill();
+    var fillW = Math.max(10, barW * Math.min(1, ov.pct / 130));
+    var barGrad = ctx.createLinearGradient(barX, 0, barX + barW, 0);
+    barGrad.addColorStop(0, '#ff8fab'); barGrad.addColorStop(0.6, '#ffb340'); barGrad.addColorStop(1, '#ff5252');
+    ctx.fillStyle = barGrad;
+    rr(barX + 1.5, barY + 1.5, fillW - 3, 8, 4); ctx.fill();
+    // 用力攒劲条：一直按住它涨满，压板才压得下去
+    if (pressing() && pressEffort > 0.03) {
+      ctx.fillStyle = 'rgba(90,50,130,0.45)';
+      rr(barX, barY - 9, barW, 5, 3); ctx.fill();
+      ctx.fillStyle = '#ffe14d';
+      rr(barX + 1, barY - 8, Math.max(4, (barW - 2) * pressEffort), 3, 2); ctx.fill();
+    }
+    ctx.restore();
+
+    // 罐口粉边
+    ctx.fillStyle = '#ffb3d1';
+    rr(BOX_L - 4, BOX_T - 13, BOX_R - BOX_L + 8, 20, 10); ctx.fill();
+    ctx.strokeStyle = '#ff8fbc'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.65)';
+    rr(BOX_L + 10, BOX_T - 10, BOX_R - BOX_L - 20, 6, 3); ctx.fill();
+
+    // 玻璃前框 + 高光
+    ctx.strokeStyle = 'rgba(255,143,188,0.95)'; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+    jarPath(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(BOX_L + 15, 110); ctx.lineTo(BOX_L + 15, 300); ctx.stroke();
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(BOX_R - 14, 130); ctx.lineTo(BOX_R - 14, 240); ctx.stroke();
+    // 挤压到极限/挣扎顶不过时玻璃应力纹
+    if (pressing() && (pressY > PRESS_MAX - 40 || struggle > 0.55)) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(BOX_L + 8, 360); ctx.lineTo(BOX_L + 34, 384); ctx.lineTo(BOX_L + 22, 402);
+      ctx.moveTo(BOX_R - 8, 348); ctx.lineTo(BOX_R - 36, 376); ctx.lineTo(BOX_R - 20, 398);
+      ctx.stroke();
+    }
+
+    // 窄口标签带（团子从它后面挤出来）
+    ctx.fillStyle = '#ff8fbc';
+    rr(CENTER - 74, 430, 148, 27, 13); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    rr(CENTER - 62, 433, 124, 8, 4); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.font = '900 12px "Arial Rounded MT Bold","PingFang SC",sans-serif';
+    ctx.fillText('SUPER SQUISH ZONE!', CENTER, 444);
+
+    // 盘子前沿
+    ctx.fillStyle = 'rgba(255,168,205,0.92)';
+    rr(TRAY_L, TRAY_BOT - 19, TRAY_R - TRAY_L, 27, 14); ctx.fill();
+    ctx.strokeStyle = '#ff8fbc'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.65)';
+    rr(TRAY_L + 14, TRAY_BOT - 15, TRAY_R - TRAY_L - 28, 7, 4); ctx.fill();
+
+    // 粘在前面玻璃上的汁：糊在所有东西前面，像真的粘在你眼前的玻璃上
+    drawSplats('glass');
+
+    // 粒子
+    for (i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      if (p.goo && p.slide) {
+        // 顺着玻璃往下淌的汁滴：上面拖一条湿痕，底下挂着圆滴
+        ctx.globalAlpha *= 0.5;
+        ctx.strokeStyle = p.color; ctx.lineCap = 'round';
+        ctx.lineWidth = p.r * 1.05;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y - 30); ctx.lineTo(p.x, p.y); ctx.stroke();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, p.r * 0.85, p.r * 1.3, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha *= 0.7; ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.ellipse(p.x - p.r * 0.3, p.y - p.r * 0.45, p.r * 0.3, p.r * 0.18, -0.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      else if (p.goo && p.stick) {
+        // 朝玻璃喷过来的汁团，越飞越大
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, p.r, p.r * 0.92, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha *= 0.7; ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.ellipse(p.x - p.r * 0.34, p.y - p.r * 0.36, p.r * 0.36, p.r * 0.18, -0.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      else if (p.goo) {
+        // 浆滴沿着飞的方向拉长，带一点高光
+        var spd = Math.hypot(p.vx, p.vy);
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(Math.atan2(p.vy, p.vx));
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r * (1 + Math.min(1.1, spd * 0.13)), p.r * 0.82, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha *= 0.65;
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.ellipse(-p.r * 0.3, -p.r * 0.32, p.r * 0.34, p.r * 0.16, -0.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      else if (p.shape === 0) { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }
+      else if (p.shape === 1) { starPath(p.x, p.y, p.r * 1.5, p.rot); ctx.fill(); }
+      else { heartPath(p.x, p.y, p.r * 1.15); ctx.fill(); }
+    }
+    ctx.globalAlpha = 1;
+
+    // 清洁后的冰亮闪光：冰蓝白光扫过 + 星星闪烁
+    if (cleanFlash > 0) {
+      var cf = cleanFlash;
+      var ice = ctx.createLinearGradient(0, 0, 0, H);
+      ice.addColorStop(0, 'rgba(210,250,255,' + (cf * 0.75) + ')');
+      ice.addColorStop(0.5, 'rgba(255,255,255,' + (cf * 0.45) + ')');
+      ice.addColorStop(1, 'rgba(170,240,255,' + (cf * 0.65) + ')');
+      ctx.fillStyle = ice;
+      rr(2, 2, W - 4, H - 4, 26); ctx.fill();
+      // 一道斜光带扫过玻璃
+      var sweepX = -120 + (1 - cf) * (W + 240);
+      ctx.save();
+      ctx.translate(sweepX, H / 2);
+      ctx.rotate(0.42);
+      var band = ctx.createLinearGradient(-55, 0, 55, 0);
+      band.addColorStop(0, 'rgba(255,255,255,0)');
+      band.addColorStop(0.5, 'rgba(255,255,255,' + (cf * 0.85) + ')');
+      band.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = band;
+      ctx.fillRect(-55, -H * 0.75, 110, H * 1.5);
+      ctx.restore();
+      // 星星闪烁
+      for (var sIdx = 0; sIdx < sparkles.length; sIdx++) {
+        var sk = sparkles[sIdx];
+        var tw = 0.45 + 0.55 * Math.abs(Math.sin(frame * 0.22 + sk.ph));
+        ctx.globalAlpha = cf * tw;
+        ctx.fillStyle = sIdx % 3 ? '#ffffff' : '#aef3ff';
+        starPath(sk.x, sk.y, sk.r * tw + 2, sk.ph + frame * 0.03);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // 对话泡泡：哪只猪猪在讲话，泡泡就冒在哪只头上，好几只同时冒
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '800 12px "PingFang SC","Microsoft YaHei",sans-serif';
+    for (i = 0; i < bubbles.length; i++) {
+      var bub = bubbles[i], bb3 = bub.ball;
+      var alpha = Math.max(0, Math.min(1, bub.life * 2.2));
+      var popIn = Math.min(1, (1 - bub.life) * 9);
+      var bw = ctx.measureText(bub.text).width + 18, bh = 23;
+      var bx = Math.max(bw / 2 + 4, Math.min(W - bw / 2 - 4, bb3.x));
+      var by = Math.max(30, bb3.y - bb3.r - 24 + Math.sin(frame * 0.09 + bub.seed) * 2);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(bx, by);
+      ctx.scale(0.6 + popIn * 0.4, 0.6 + popIn * 0.4);
+      ctx.fillStyle = 'rgba(255,255,255,0.94)';
+      ctx.strokeStyle = bb3.color.dark; ctx.lineWidth = 2;
+      rr(-bw / 2, -bh / 2, bw, bh, 11); ctx.fill(); ctx.stroke();
+      ctx.beginPath();   // 泡泡尾巴指向讲话的那只猪猪
+      var tailX = Math.max(-bw / 2 + 12, Math.min(bw / 2 - 12, bb3.x - bx));
+      ctx.moveTo(tailX - 5, bh / 2 - 2); ctx.lineTo(tailX + 2, bh / 2 + 8); ctx.lineTo(tailX + 7, bh / 2 - 2);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#7a3b5c';
+      ctx.fillText(bub.text, 0, 0.5);
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+
+    // 飘字
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (i = 0; i < floaters.length; i++) {
+      var f = floaters[i];
+      ctx.globalAlpha = Math.max(0, Math.min(1, f.life * 1.4));
+      ctx.font = '900 17px "PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.lineJoin = 'round';
+      ctx.strokeText(f.text, f.x, f.y);
+      ctx.fillStyle = f.color;
+      ctx.fillText(f.text, f.x, f.y);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------------- 状态条 ---------------- */
+  var elBalls = document.getElementById('statBalls');
+  var elScore = document.getElementById('statScore');
+  var elBurst = document.getElementById('statBurst');
+  var lastStats = '';
+  function syncStats() {
+    var inJar = 0;
+    for (var i = 0; i < balls.length; i++) if (!balls[i].inTray) inJar++;
+    var key = inJar + '|' + score + '|' + burstCount;
+    if (key === lastStats) return;
+    lastStats = key;
+    elBalls.textContent = inJar;
+    elScore.textContent = score.toLocaleString('en-US');
+    elBurst.textContent = burstCount;
+  }
+
+  function loop() {
+    requestAnimationFrame(loop);   // 先约好下一帧：一帧出问题也不会整页卡死
+    try {
+      update();
+      draw();
+      syncStats();
+    } catch (err) { /* 跳过坏掉的这一帧，下一帧继续 */ }
+  }
+  loop();
+
+  /* ---------------- 交互 ---------------- */
+  function getPos(e) {
+    var rect = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - rect.left) * (W / rect.width),
+      y: (e.clientY - rect.top) * (H / rect.height)
+    };
+  }
+  canvas.addEventListener('pointerdown', function (e) {
+    ensureAudio();
+    e.preventDefault();
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    var p = getPos(e);
+    pointers[e.pointerId] = p;
+    // 点任意一只团子（罐里盘里都行）直接爆浆，手指接着还能揉旁边的
+    for (var i = balls.length - 1; i >= 0; i--) {
+      var b = balls[i];
+      if (Math.hypot(b.x - p.x, b.y - p.y) < b.r + 8) {
+        popBall(b);
+        break;
+      }
+    }
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (pointers[e.pointerId]) pointers[e.pointerId] = getPos(e);
+  });
+  function endPointer(e) { delete pointers[e.pointerId]; }
+  canvas.addEventListener('pointerup', endPointer);
+  canvas.addEventListener('pointercancel', endPointer);
+  canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  var fillBtn = document.getElementById('fillBtn');
+  var pressBtn = document.getElementById('pressBtn');
+  var burstBtn = document.getElementById('burstBtn');
+  var cleanBtn = document.getElementById('cleanBtn');
+
+  // 「一键塞满」：按一下只出一点（3 只）；一直按着就一直出、一直出，出到挤满为止
+  function fillFull() {
+    if (fillFullNotified) return;
+    fillFullNotified = true;
+    floater(CENTER, 210, '别塞了！好挤呀！', '#ff4f8f');
+    squeakTight(1, 0.16);
+    chorus(11, 'full', 1, 600);   // 挤满那一刻每颗珠子一起喊别塞了
+    sighSnd(true);
+    buzz([20, 40, 20]);
+  }
+  function fillDown(e) {
+    ensureAudio();
+    if (e) e.preventDefault();
+    if (fillHolding) return;
+    fillHolding = true; fillStart = performance.now(); fillFullNotified = false;
+    fillBtn.classList.add('held');
+    autoPressUntil = 0; holding = false; pressBtn.classList.remove('held');
+    if (balls.length + spawnQueue >= MAX_BALLS) { fillFull(); return; }
+    spawnQueue += Math.min(3, MAX_BALLS - balls.length - spawnQueue);
+    // 新猪猪塞进来，里面的猪猪们一起抗议，越满抗议的越多
+    chorus(balls.length > 86 ? 8 : balls.length > 68 ? 5 : 3,
+      balls.length > 86 ? 'full' : 'squeeze', 0.55 + balls.length / MAX_BALLS * 0.45, 900);
+    floater(CENTER, 196, '出一点…按住一直出！', '#2f9fe8');
+    popSnd(460); buzz(12);
+  }
+  function fillUp() {
+    if (!fillHolding) return;
+    fillHolding = false; lastFillUp = performance.now();
+    fillBtn.classList.remove('held');
+  }
+  fillBtn.addEventListener('pointerdown', fillDown);
+  fillBtn.addEventListener('pointerup', fillUp);
+  fillBtn.addEventListener('pointerleave', fillUp);
+  fillBtn.addEventListener('pointercancel', fillUp);
+  fillBtn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  // 点按兜底：没有 pointer 事件的环境点一下也出一点
+  fillBtn.addEventListener('click', function () {
+    ensureAudio();
+    if (performance.now() - lastFillUp > 400 && !fillHolding) { fillDown(); fillUp(); }
+  });
+
+  var pressStart = 0, lastPressUp = 0;
+  function pressDown(e) {
+    ensureAudio();
+    e.preventDefault();
+    holding = true; pressStart = performance.now();
+    pressEffort = Math.min(1, pressEffort + 0.22);   // 每用力按一下，劲攒一点
+    pressBtn.classList.add('held');
+    tone(200, 0.16, 0.1, 'triangle', 130);
+    chorus(5, tightness() > 0.75 ? 'full' : 'squeeze', 0.75, 800);   // 一压下去就一起喊
+    buzz(15);
+  }
+  function pressUp() {
+    if (!holding) return;
+    holding = false; lastPressUp = performance.now();
+    pressBtn.classList.remove('held');
+    // 按一下只压一点点、挤出一点；一直按着才一直压、一直出，松手就停
+    if (performance.now() - pressStart < 620 && pressY < PRESS_MAX - 6) autoPressUntil = pressStart + 620;
+  }
+  pressBtn.addEventListener('pointerdown', pressDown);
+  pressBtn.addEventListener('pointerup', pressUp);
+  pressBtn.addEventListener('pointerleave', pressUp);
+  pressBtn.addEventListener('pointercancel', pressUp);
+  pressBtn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  // 点按兜底：没有 pointer 事件的环境点一下也只压一点点
+  pressBtn.addEventListener('click', function () {
+    ensureAudio();
+    if (performance.now() - lastPressUp > 400) {
+      pressEffort = Math.min(1, pressEffort + 0.22);
+      autoPressUntil = performance.now() + 620;
+    }
+  });
+
+  burstBtn.addEventListener('click', function () {
+    ensureAudio();
+    var tray = balls.filter(function (b) { return b.inTray; });
+    // 洗牌，连环一个接一个爆
+    tray.sort(function () { return Math.random() - 0.5; });
+    var targets = tray.slice(0, 16);
+    if (targets.length < 10) {
+      var jar = balls.filter(function (b) { return !b.inTray && targets.indexOf(b) < 0; });
+      jar.sort(function () { return Math.random() - 0.5; });
+      targets = targets.concat(jar.slice(0, 14 - targets.length));
+    }
+    if (!targets.length) { floater(CENTER, 300, '没有团子啦，先塞满！', '#d98a16'); return; }
+    burstQueue = burstQueue.concat(targets);
+    chorus(9, 'burst', 1, 500);   // 连环爆浆前每颗珠子一起喊别挤我
+    floater(CENTER, 486, '别挤了别挤了！！', '#ff7a1a');
+    tone(500, 0.2, 0.12, 'sine', 1100);
+    buzz([20, 40, 20, 40, 30]);
+  });
+
+  // 清洁：浆全部清掉，干干净净
+  cleanBtn.addEventListener('click', function () {
+    ensureAudio();
+    var wasDirty = splats.length > 0 || trayJam > 0.01 || emitters.length > 0;
+    splats = [];
+    emitters = [];
+    trayJam = 0;
+    particles = particles.filter(function (p) { return !p.goo; });
+    cleanFlash = 1;
+    cleanSnd();
+    buzz([12, 40, 12]);
+    floater(CENTER, 300, wasDirty ? '干干净净啦！' : '已经很干净啦！', '#0aa68f');
+    chorus(8, 'happy', 0.85, 500);   // 洗干净了，每颗珠子开心地讲自己的话
+    // 洗干净的星星粒子
+    for (var i = 0; i < 22; i++) {
+      burstParticles(40 + Math.random() * 320, 80 + Math.random() * 440, i % 2 ? '#aef3ff' : '#ffffff', 1);
+    }
+  });
+
+  // 键盘也能玩（电脑）
+  window.addEventListener('keydown', function (e) {
+    if (e.repeat) return;
+    if (e.code === 'Space') { e.preventDefault(); pressDown(e); }
+    else if (e.key === 'f' || e.key === 'F') fillBtn.click();
+    else if (e.key === 'b' || e.key === 'B') burstBtn.click();
+    else if (e.key === 'c' || e.key === 'C') cleanBtn.click();
+  });
+  window.addEventListener('keyup', function (e) {
+    if (e.code === 'Space') pressUp();
+  });
+})();
+</script>
+</body>
+</html>
